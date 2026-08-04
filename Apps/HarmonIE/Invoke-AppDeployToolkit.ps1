@@ -111,7 +111,7 @@ $adtSession = @{
     APPID_Short = ""
 	InstallerName = '###SETUPFILENAME###'
     AppID = '###APPID###'
-    FamilyID = '###FAMILYID###'
+    FamilyID = 'FAM2999'
     Platform = 'AMC and AVC'
 
     # Install Titles (Only set here to override defaults set by the toolkit).
@@ -138,43 +138,24 @@ function Install-ADTDeployment
     $adtSession.InstallPhase = "Pre-$($adtSession.DeploymentType)"
 
     ## Show Welcome Message, close processes if specified, allow up to 3 deferrals, verify there is enough disk space to complete the install, and persist the prompt.
-    if($Nodefer){
-      $Defertime = 900
-      $DeferCount = 0  
-     
-    }else{
-        $Defertime = 900
-        $DeferCount = 1
-    }
-    $saiwParams = @{
-        AllowDefer = $true
-        DeferTimes = $DeferCount
-        CheckDiskSpace = $true
-        PersistPrompt = $true
-        ForceCountdown = $Defertime
-    }
-    if ($adtSession.AppProcessesToClose.Count -gt 0)
-    {
-        $saiwParams.Add('CloseProcesses', $adtSession.AppProcessesToClose)
- 
-        Show-ADTInstallationWelcome @saiwParams
-    }
 
     ## <Perform Pre-Installation tasks here>
+
+    #Show-ADTInstallationWelcome -CloseProcesses $adtSession.AppProcessesToClose -Silent
 
     Uninstall-ADTApplication -Name 'harmon.ie 365' -FilterScript {$_.Publisher -eq 'harmon.ie' -and $_.Is64BitApplication -eq $true} -ApplicationType MSI -ArgumentList "/QN"
 
      if (!(Get-ADTApplication -Name "harmon.ie 365" -FilterScript {$_.Publisher -eq 'harmon.ie' -and $_.Is64BitApplication -eq $true})) 
      {
 
-     # Removing folders for clean uninstall
-     Remove-ADTFolder -Path "$envProgramFiles\harmon.ie\harmon.ie for SharePoint"
+    #Removing folders for clean uninstall
+    Remove-ADTFolder -Path "$envProgramFiles\harmon.ie\harmon.ie for SharePoint"
 
-     If((Get-ChildItem -Path "$envProgramFiles\harmon.ie" -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0) {Remove-ADTFolder -Path "$envProgramFiles\harmon.ie"}
+    If((Get-ChildItem -Path "$envProgramFiles\harmon.ie" -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0) {Remove-ADTFolder -Path "$envProgramFiles\harmon.ie"}
 
-     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Harmony\harmon.ie for SharePoint' -Recurse
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Harmony\harmon.ie for SharePoint' -Recurse
 
-     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SiteRegistrationPatterns' -Recurse
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SiteRegistrationPatterns' -Recurse
 
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SupportMicrosoftTeams' -Recurse
 
@@ -272,7 +253,9 @@ function Install-ADTDeployment
 
     Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SupportMicrosoftTeams' -Name '(Default)' -Type 'String' -Value 'False'
 
-    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SiteRegistrationPatterns' -Name '(Default)' -Value "https://allianzms.sharepoint.com/teams/*;https://allianzmstest.sharepoint.com/teams/*;https://allianzmsdev.sharepoint.com/teams/*;https://allianzmsnam.sharepoint.com/teams/*;https://allianzmsaus.sharepoint.com/teams/*;https://allianzmsapc.sharepoint.com/teams/*;https://allianzmscan.sharepoint.com/teams/*;https://allianzmsind.sharepoint.com/teams/*;https://allianzmsche.sharepoint.com/teams/*;https://allianzmsjpn.sharepoint.com/teams/*;https://allianzmsare.sharepoint.com/teams/*;https://allianzmskor.sharepoint.com/teams/*;https://allianzmsbra.sharepoint.com/teams/*" -Type 'String'
+    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Prefs\UploadRestrictedItems' -Name '(Default)' -Type 'String' -Value 'True'
+
+    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Prefs\SiteRegistrationPatterns' -Name '(Default)' -Value "https://allianzms.sharepoint.com/teams/*;https://allianzmstest.sharepoint.com/teams/*;https://allianzmsdev.sharepoint.com/teams/*;https://allianzmsnam.sharepoint.com/teams/*;https://allianzmsaus.sharepoint.com/teams/*;https://allianzmsapc.sharepoint.com/teams/*;https://allianzmscan.sharepoint.com/teams/*;https://allianzmsind.sharepoint.com/teams/*;https://allianzmsche.sharepoint.com/teams/*;https://allianzmsjpn.sharepoint.com/teams/*;https://allianzmsare.sharepoint.com/teams/*;https://allianzmskor.sharepoint.com/teams/*;https://allianzmsbra.sharepoint.com/teams/*" -Type 'String'
 
     ##================================================
     ## MARK: Post-Install
@@ -305,7 +288,7 @@ function Install-ADTDeployment
 
         #Import-RegistryFileUser $($adtSession.AppName) """$($adtSession.DirFiles)\GP_Harmon.REG"""
 
-        Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\GP_Harmon.reg"" –CurrentUser" -WindowStyle "Hidden"
+        Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\GP_Harmon.reg"" -CurrentUser" -WindowStyle "Hidden"
         
 		
 		
@@ -343,31 +326,10 @@ function Uninstall-ADTDeployment
     $adtSession.InstallPhase = "Pre-$($adtSession.DeploymentType)"
 
     ## If there are processes to close, show Welcome Message with a 10 minutes countdown before automatically closing.
-    <#if($Nodefer){
-      $Defertime = 900
-      $DeferCount = 0  
-     
-    }else{
-        $Defertime = 900
-        $DeferCount = 1
-    }
-    $saiwParams = @{
-        AllowDefer = $true
-        DeferTimes = $DeferCount
-        CheckDiskSpace = $true
-        PersistPrompt = $true
-        ForceCountdown = $Defertime
-    }
-    if ($adtSession.AppProcessesToClose.Count -gt 0)
-    {
-        $saiwParams.Add('CloseProcesses', $adtSession.AppProcessesToClose)
- 
-        Show-ADTInstallationWelcome @saiwParams
-    }#>
 
     ## <Perform Pre-Uninstallation tasks here>
 
-    
+    #Show-ADTInstallationWelcome -CloseProcesses $adtSession.AppProcessesToClose -Silent
 
     ##================================================
     ## MARK: Uninstall
@@ -398,11 +360,13 @@ function Uninstall-ADTDeployment
     
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Harmony\harmon.ie for SharePoint' -Recurse
 
-   Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SiteRegistrationPatterns' -Recurse
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Prefs\SiteRegistrationPatterns' -Recurse
 
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs\SupportMicrosoftTeams' -Recurse
 
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Prefs\SupportMicrosoftTeams' -Recurse
+    
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Mainsoft\Prefs\UploadRestrictedItems' -Recurse
 
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Mainsoft\Prefs' -Recurse
 

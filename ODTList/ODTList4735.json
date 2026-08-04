@@ -1,0 +1,19 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "EscrituracaoDigitalEFD",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "ReceitaFederaldoBrasil",
+            "AppSource": "Winget",
+            "AppID": "ReceitaFederaldoBrasil.EscrituraçãoDigitalEFD",
+            "AppFolderName": "EscrituracaoDigitalEFD",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\EFD-Contribuicoes.lnk",
+                    "ProcessName": "SpedContribuicoes.exe"
+                }
+            ]
+        }
+    ]
+}

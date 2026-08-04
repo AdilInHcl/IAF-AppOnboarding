@@ -1,0 +1,25 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "GIMP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "The GIMP Team",
+      "AppSource": "Winget",
+      "AppID": "GIMP.GIMP.3",
+      "AppFolderName": "GIMP",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\GIMP\\GIMP.lnk",
+          "ProcessName": "gimp-3.exe"
+        }
+        
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "AdoptiumJRE-x64",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "EclipseTemurin",
+            "AppSource": "Winget",
+            "AppID": "EclipseAdoptium.Temurin.11.JRE",
+            "AppFolderName": "Adoptium_JRE11_x64",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }       
+            ]
+        }   
+    ]
+}

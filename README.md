@@ -1,1 +1,1 @@
-# IAF-App-Onboarding
+# IAF-App-Onboarding Application Configuration

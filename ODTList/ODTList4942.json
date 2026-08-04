@@ -1,0 +1,19 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "AzureStorageExplorer",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.Azure.StorageExplorer",
+          "AppFolderName": "Microsoft_AzureStorageExplorer",
+          "AppDependency": "Yes",     
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Azure Storage Explorer\\Microsoft Azure Storage Explorer.lnk",
+              "ProcessName": "StorageExplorer.exe"
+            }
+          ]
+        }   
+    ]
+}

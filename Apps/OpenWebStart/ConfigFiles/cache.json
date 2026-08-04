@@ -1,0 +1,13 @@
+{
+  "runtimes": [
+    {
+      "version": "1.8.0_492",
+      "vendor": "Eclipse Adoptium",
+      "javaHome": "file:///C:/Program%20Files/Java/JRE8/",
+      "active": true,
+      "os": "WIN64",
+      "managed": false,
+      "lastUsage": "2026-07-02T16:33:40.536"
+    }
+  ]
+}

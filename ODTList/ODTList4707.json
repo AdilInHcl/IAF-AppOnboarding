@@ -1,0 +1,31 @@
+{
+  "Apps": 
+  [
+    {
+          "IntuneAppName": "SQLServerMgmtStudio",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.SQLServerManagementStudio.22",
+          "AppFolderName": "SQLServerMgmtStudio",
+          "AppPath": [			
+      {
+                  "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Analysis Services Deployment Wizard 20.lnk",
+                  "ProcessName": "Microsoft.AnalysisServices.Deployment.exe"
+              },
+      {
+                  "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\SQL Server Management Studio 20.lnk",
+                  "ProcessName": "Ssms.exe"
+              },
+      {
+                  "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Performance Tools\\Database Engine Tuning Advisor 20.lnk",
+                  "ProcessName": "DTASHELL.EXE"
+              },
+              {
+                  "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Performance Tools\\SQL Server Profiler 20.lnk",
+                  "ProcessName": "PROFILER.EXE"
+              }
+          ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SMIMEControl-DE",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Microsoft",
+      "AppSource": "Evergreen",
+      "AppID": "Microsoft_SMIMEControl",
+      "AppFolderName": "Microsoft_SMIMEControl",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }   
+      ]
+    }
+  ]
+}

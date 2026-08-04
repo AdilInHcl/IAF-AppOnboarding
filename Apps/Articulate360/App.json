@@ -48,7 +48,7 @@
             "DetectionMethod": "Version",
             "Path": "C:\\Program Files\\Articulate\\360\\Desktop Application x64",
             "FileOrFolder": "Articulate 360 Desktop App.exe",
-            "Operator": "Equal",
+            "Operator": "greaterThanOrEqual",
             "VersionValue": "<replaced_by_pipeline>",
             "Check32BitOn64System": "false"
         }

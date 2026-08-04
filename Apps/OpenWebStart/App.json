@@ -1,0 +1,106 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "OpenWebStart is a tool that allows running Java Web Start (JNLP) applications on modern systems after Oracle deprecated Java Web Start. It acts as a compatible replacement that securely downloads, manages, and launches enterprise Java applications.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_KarakunAG_OpenWebStart_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM4562"
+        ],
+        "Owner": "ricardo.martins@allianz.pt;enric.pedregal@allianz.es;alex.soldevila@externos.allianz.es;inaki.sanzberro@externos.allianz.es;roger.plana@externos.allianz.es",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+         "DependencyAppList": [
+      {
+        "DisplayName": "EclipseTemurin AdoptiumJDKJRE 8.0.492.9",
+        "AppId": "9f78b5a8-98a1-42f1-a236-c391c920209e"
+      }     
+    ]            
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\KarakunAG_OpenWebStart_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-OpenWebStart",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "38cce3cd-f343-488d-8e13-0ce205702ba8",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-KARAKUN-OPENWEBSTART",
+            "Groupdescription": "QS group for IdiomDecisionManager",
+            "GroupID": " 7bb0f70f-7041-488a-b966-4b2003645a0f",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-KARAKUN-OPENWEBSTART",
+            "Groupdescription": "QS group for IdiomDecisionManager",
+            "GroupID": " 7bb0f70f-7041-488a-b966-4b2003645a0f",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+    ]
+}

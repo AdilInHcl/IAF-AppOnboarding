@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "IPDesktopSoftphone-AzP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "ALEInternational",
+      "AppSource": "Evergreen",
+      "AppID": "ALEInternational_IPDesktopSoftphone",
+      "AppFolderName": "ALEInternational_IPDesktopSoftphone",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alcatel-Lucent Enterprise\\IP Desktop Softphone\\IP Desktop Softphone.lnk",
+          "ProcessName": "IpDesktopSoftphone.exe"
+        }   
+      ]
+    }
+  ]
+}

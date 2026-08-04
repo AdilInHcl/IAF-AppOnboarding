@@ -1,0 +1,19 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "WordVorlagenManagerAdmin",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "WordVorlagenManagerAdmin",
+          "AppFolderName": "WordVorlagenManagerAdmin",  
+          "AppDependency": "Yes", 
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        }   
+    ]
+}

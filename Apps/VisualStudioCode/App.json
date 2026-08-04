@@ -55,17 +55,17 @@
     ],
     "Assignment": [
         {
-             "Type": "Group",
-             "GroupName": "WPS-QS-AAD-APPL-IAFProd-TestGroup",
-             "Groupdescription": "Test Groups for IAF AO testing",
-             "GroupID": "34527ac3-c5f5-42b9-bb60-5b52215259cf",
-             "GroupMode": "Include",
-             "Intent": "Available",
-             "Notification": "showAll",
-             "FilterName": "All-AMC and AVC-Dedicated",
-             "FilterMode": "include"
-         },
-         {
+            "Type": "Group",
+            "GroupName": "WPS-QS-AAD-APPL-IAFProd-TestGroup",
+            "Groupdescription": "Test Groups for IAF AO testing",
+            "GroupID": "34527ac3-c5f5-42b9-bb60-5b52215259cf",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        },
+        {
             "Type": "Group",
             "GroupName": "WPS-LE-DEVICE-APPL-WIN-VSCode",
             "Groupdescription": "Test Groups for IAF LE Smoke testing",
@@ -98,5 +98,5 @@
             "FilterName": "All-AMC and AVC-Dedicated",
             "FilterMode": "include"
         }
-     ]
+    ]
 }

@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "ScannerDriver",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AIMS",
+            "AppSource": "Evergreen",
+            "AppID": "AIMSScannerDriver",
+            "AppFolderName": "AIMSScannerDriver",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        }  
+    ]
+}

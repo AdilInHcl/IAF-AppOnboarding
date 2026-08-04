@@ -1,0 +1,23 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "SmartConsole",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "CheckPoint",
+            "AppSource": "Evergreen",
+            "AppID": "CheckPointSmartConsole",
+            "AppFolderName": "CheckPointSmartConsole",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartConsole R82.lnk",
+                    "ProcessName":  "SmartConsole.exe"
+                },
+                {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartEndpoint R82.lnk",
+                    "ProcessName":  "EndpointManager.exe"
+                }       
+            ]
+        }   
+    ]
+}

@@ -1,0 +1,20 @@
+{
+	"Name": "RicohPCL6IMC2000C2500",
+	"Source": "https://www.ricoh.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM4235-Ricoh-PCL6IMC2000C2500/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.zip",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

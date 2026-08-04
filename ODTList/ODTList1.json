@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "CreativeCloud",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Adobe",
+            "AppSource": "Evergreen",
+            "AppID": "CreativeCloud",
+            "AppFolderName": "CreativeCloud",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Adobe Creative Cloud.lnk",
+                    "ProcessName": "Creative Cloud.exe"
+                }     
+            ]
+        }
+    ]
+}

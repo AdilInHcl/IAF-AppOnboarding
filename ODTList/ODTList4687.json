@@ -1,0 +1,24 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AbaClient",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "AbacusResearchAG",
+      "AppSource": "Winget",
+      "AppID": "Abacus.AbaClient",
+      "AppFolderName": "AbaClient",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\AbaClient\\AbaClient Manager.lnk", 
+          "ProcessName": "abaclientmanager.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\AbaClient\\AbaClient Settings.lnk",
+          "ProcessName": "abaclient.exe"
+        }
+      ]
+    }
+  ]
+}

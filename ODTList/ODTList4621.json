@@ -1,0 +1,19 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "SignatureAddin",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "Allianz_Signature_Addin",
+          "AppFolderName": "Allianz_Signature_Addin",
+          "AppDependency": "Yes", 
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        }   
+    ]
+}

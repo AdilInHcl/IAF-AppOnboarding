@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "WorkflowDesigner",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Unit4GroupHolding",
+      "AppSource": "Evergreen",
+      "AppID": "WorkflowDesigner",
+      "AppFolderName": "WorkflowDesigner",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Workflow Designer\\Workflow Designer.lnk",
+          "ProcessName": "Coda.Framework.Client.Windows.exe"
+        }
+      ]
+    }
+  ]
+}

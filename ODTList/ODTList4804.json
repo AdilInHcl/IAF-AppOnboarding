@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "ContentMgmtDocGen",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "OpenText",
+      "AppSource": "Evergreen",
+      "AppID": "OpenTextContentMgmtDocGen",
+      "AppFolderName": "OpenTextContentMgmtDocGen",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+	"Name": "PFUPaperStreamIP",
+	"Source": "https://www.pfu-emea.ricoh.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM4686-PFU-PaperStream/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.exe*|*.msi*",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "EscrituracaoDigitalECF",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "ReceitaFederaldoBrasil",
+      "AppSource": "Winget",
+      "AppID": "ReceitaFederaldoBrasil.EscrituraçãoDigitalECF",
+      "AppFolderName": "EscrituracaoDigitalECF",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\SpedECF.lnk",
+          "ProcessName": "SpedEcf.exe"
+        }
+      ]
+    }
+  ]
+}

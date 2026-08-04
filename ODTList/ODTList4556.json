@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "Bruno",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AnoopMD",
+            "AppSource": "Winget",
+            "AppID": "Bruno.Bruno",
+            "AppFolderName": "Bruno",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Bruno\\Bruno.lnk",
+                    "ProcessName": "Bruno.exe"
+                }     
+            ]           
+        }  
+    ]
+}

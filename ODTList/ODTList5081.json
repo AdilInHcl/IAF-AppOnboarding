@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "XnViewMP",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "XnSoft",
+            "AppSource": "Winget",
+            "AppID": "XnSoft.XnViewMP",
+            "AppFolderName": "XnViewMP",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        }  
+    ]
+}

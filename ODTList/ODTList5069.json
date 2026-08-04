@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Obsidian",
+      "IntuneAppNamingConvention": "AppNameAppVersion",
+      "AppPublisher": "Obsidian",
+      "AppSource": "Winget",
+      "AppID": "Obsidian.Obsidian",
+      "AppFolderName": "Obsidian",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "JDK21-64bit-UK",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Oracle",
+      "AppSource": "Winget",
+      "AppID": "Oracle.JDK.21",
+      "AppFolderName": "Oracle_JDK21_x64_UK",
+      "AppPath": 
+        [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+        ]
+    }
+  ]
+}
+      
+    
+  
+

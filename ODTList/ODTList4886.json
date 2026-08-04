@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SVGPublishVisio",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "NikolayBelykh",
+      "AppSource": "Evergreen",
+      "AppID": "SVGPublishVisio",
+      "AppFolderName": "SVGPublishVisio",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

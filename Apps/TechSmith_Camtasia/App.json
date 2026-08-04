@@ -1,0 +1,103 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "Camtasia is a software suite, created and published by TechSmith, for creating and recording video tutorials and presentations via screencast (screen recording), or via a direct recording plug-in to Microsoft PowerPoint. Other multimedia recordings (microphone, webcam and system audio) may be recorded at the same time or added separately (like background music and narration/voice tracks).",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_TechSmith_Camtasia_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM2555"
+        ],
+        "Owner": "stephen.westhead@allianz.com;david.frazier@allianz.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+        "DependencyAppList": [
+            {
+                "DisplayName": "Microsoft Visual C++v14 Redistributable (x64) 14.50.35719.0",
+                "AppId": "cd04662a-72e5-4b55-8933-afa0ad7a36c7"
+            }
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+             "Type": "MSI",
+            "ProductCode": "<replaced_by_pipeline>",
+            "ProductVersionOperator": "Equal",
+            "ProductVersion": "<replaced_by_pipeline>"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-Camtasia",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "7a0be290-981f-4c26-9370-ffedd18597e3",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-AAD-APPL-CAMTASIA",
+            "Groupdescription": "QS group for Camtasia",
+            "GroupID": "7c883020-f81d-431e-a490-87ee46bca9e7",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-AAD-APPL-CAMTASIA",
+            "Groupdescription": "QS group for Camtasia",
+            "GroupID": "7c883020-f81d-431e-a490-87ee46bca9e7",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+    ]
+}

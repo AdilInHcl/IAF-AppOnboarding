@@ -111,7 +111,7 @@ $adtSession = @{
     APPID_Short = ""
 	InstallerName = '###SETUPFILENAME###'
     AppID = '###APPID###'
-    FamilyID = '###FAMILYID###'
+    FamilyID = 'FAM3970'
     Platform = 'AMC and AVC'
 
     # Install Titles (Only set here to override defaults set by the toolkit).
@@ -167,11 +167,11 @@ function Install-ADTDeployment
     ## <Perform Pre-Installation tasks here>
 	
     Get-ChildItem -Path "$($adtSession.DirFiles)" -Recurse -ErrorAction SilentlyContinue | Unblock-File
-
-    if(((Get-ADTApplication -Name "Articulate 360").DisplayVersion -lt $adtSession.AppVersion) -and ($null -ne (Get-ADTApplication -Name "Articulate 360").DisplayVersion))
+    if((Get-ADTApplication -Name "Articulate 360").DisplayVersion -lt $adtSession.AppVersion)
     {
         Write-ADTLogEntry -message "Uninstalling the old version"
         Uninstall-ADTApplication -Name "Articulate 360" -ApplicationType 'EXE' -ArgumentList "/quiet /uninstall /norestart"
+        Uninstall-ADTApplication -Name "Articulate 360" -ApplicationType 'MSI'
         Remove-ADTFolder -Path "$envProgramData\Microsoft\Windows\Start Menu\Programs\Articulate 360" -erroraction silentlycontinue
     }
 
@@ -203,6 +203,10 @@ function Install-ADTDeployment
     }
 
     ## <Perform Installation tasks here>
+
+    Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\Software\Articulate\Common\Settings" -Name "DisableUpdates" -Value "false" -Type String
+    Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\Software\Articulate\Common\Settings" -Name "DisableNonAdminInstalls" -Value "false" -Type String
+    Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\Software\Articulate\Common\Settings" -Name "DisableAutomaticUpdates" -Value "true" -Type String
 
     if((Get-ADTApplication -Name "Articulate 360").DisplayVersion -ge $adtSession.AppVersion)
     {

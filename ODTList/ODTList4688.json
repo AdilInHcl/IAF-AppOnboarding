@@ -1,0 +1,35 @@
+{
+  "Apps": 
+    [
+        {
+            "IntuneAppName": "TortoiseSVN-SUI",
+            "IntuneAppNamingConvention": "AppNameAppVersion",
+            "AppPublisher": "TortoiseSVN",
+            "AppSource": "Evergreen",
+            "AppID": "TortoiseSVN_SUI",
+            "AppFolderName": "TortoiseSVN_SUI",
+            "AppPath": [			
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\Settings.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseIDiff.lnk",
+                    "ProcessName": "TortoiseIDiff.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseMerge.lnk",
+                    "ProcessName": "TortoiseMerge.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseSVN Project Monitor.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseSVN Repository Browser.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                }
+            ]
+        }
+    ]
+}

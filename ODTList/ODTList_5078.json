@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AdvancedRenamer",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "HulubuluSoftware",
+      "AppSource": "Winget",
+      "AppID": "HulubuluSoftware.AdvancedRenamer",
+      "AppFolderName": "AdvancedRenamer",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Advanced Renamer\\Advanced Renamer.lnk",
+          "ProcessName": "ARen.exe"
+        }
+      ]
+    }
+  ]
+}

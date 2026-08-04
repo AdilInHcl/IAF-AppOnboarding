@@ -1,0 +1,32 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Designer_AzP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Alteryx",
+      "AppSource": "Evergreen",
+      "AppID": "AlteryxDesigner_AzP",
+      "AppFolderName": "AlteryxDesigner_AzP",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Alteryx Designer 2025.2.lnk",
+          "ProcessName": "AlteryxGui.exe"
+        },
+
+        {"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Alteryx License Manager.lnk",
+          "ProcessName": "AlteryxLicenseManager.exe"
+        }, 
+        
+        {"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Allocate.lnk",
+          "ProcessName": "Allocate.exe"
+        }
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

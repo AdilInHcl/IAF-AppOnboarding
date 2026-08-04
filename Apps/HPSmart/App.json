@@ -1,0 +1,97 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "HP Smart is the official HP app for managing HP printers and scanners on Windows. With a modern, user-friendly interface, it allows you to easily set up new printers, print documents and photos, scan files, check ink or toner levels, and manage printer settings all from one place.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_HP_Smart_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM4134"
+        ],
+        "Owner": "EXT.Dawid.Krasnodebski@allianz.pl;ext.kacper.mieszalo@allianz.pl",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Script",
+            "ScriptFile": "detection.ps1",
+            "EnforceSignatureCheck": "false",
+            "RunAs32Bit": "false"
+        }
+    ],
+    "Assignment": [
+		{
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+			"Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-HPSmart",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+			"GroupID": "c0455255-5abb-41bd-bf38-014bbc759930",
+			"GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+		},
+         {
+            "Type": "IATGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-HP-SMART",
+            "Groupdescription": "QS group for HP Smart",
+            "GroupID": "fbaa5b79-704d-4068-9c74-e939474b4746",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+         {
+            "Type": "AOTGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-HP-SMART",
+            "Groupdescription": "QS group for HP Smart",
+            "GroupID": "fbaa5b79-704d-4068-9c74-e939474b4746",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+         }
+	]
+}

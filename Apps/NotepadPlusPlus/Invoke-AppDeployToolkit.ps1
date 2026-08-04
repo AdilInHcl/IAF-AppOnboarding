@@ -263,6 +263,7 @@ function Install-ADTDeployment
     Start-ADTProcess -FilePath "$($adtSession.DirFiles)\$($adtSession.InstallerName)" -ArgumentList "/NoUpdater /S" -WindowStyle "Hidden"
     Start-Sleep -Seconds 15
     If (Test-Path -Path "$($adtSession.DirFiles)\Plugins"){Copy-ADTFile -Path "$($adtSession.DirFiles)\Plugins\*" -Destination "$envProgramFiles\Notepad++\plugins\" -Recurse}
+    If (Test-Path -Path "$($adtSession.DirFiles)\german.xml"){Copy-ADTFile -Path "$($adtSession.DirFiles)\german.xml" -Destination "$envProgramFiles\Notepad++\localization\"} 
      $ARPs = Get-ADTApplication -Name 'Notepad++'
     ForEach ($ARP in $ARPs){If ($($ARP.PSPath)) {
         Set-ADTRegistryKey -Key "$($ARP.PSPath)" -Name "NoModify" -Value "1" -Type DWord  

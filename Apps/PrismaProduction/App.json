@@ -1,0 +1,106 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "It is a tool to organize print jobs in the print department.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Canon_PRISMAProdHamburg_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM4580"
+        ],
+        "Owner": "Thies.Seemann@allianz-trade.com;Besim.Trifkovic@allianz-trade.com;Mustapha.Ennaiym@allianz-trade.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+          "DependencyAppList": [
+      {
+        "DisplayName": "EclipseTemurin AdoptiumJRE-x64 11.0.31.11",
+        "AppId": "3b71eb6c-c7b0-40eb-bea3-4b115c324b50"
+      }
+    ] 
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Canon_PRISMAProdHamburg_PKG",
+            "ValueName": "Version",
+            "Operator": "greaterThanOrEqual",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-AAD-APPL-IATTest1",
+            "Groupdescription": "Test Groups for IAF AO testing",
+            "GroupID": "f30fca68-4fe7-4d7f-909a-438399ea3598",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-CanonPRISMAProdHamburg",
+            "Groupdescription": "Test Groups for IAF LE Smoke testing",
+            "GroupID": "1e0cbf8f-5f12-4692-b320-94d78bff813b",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-CANON-PRISMAProd-HAMBURG",
+            "Groupdescription": "QS group for PRISMAProd HAMBURG",
+            "GroupID": "1e98657a-bfb5-4278-9c7d-359ee99d7d3a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-CANON-PRISMAProd-HAMBURG",
+            "Groupdescription": "QS group for PRISMAProd HAMBURG",
+            "GroupID": "1e98657a-bfb5-4278-9c7d-359ee99d7d3a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+    ]
+}

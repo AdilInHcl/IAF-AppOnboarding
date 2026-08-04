@@ -66,6 +66,15 @@
             "FilterMode": "include"
         },
         {
+	    	"Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+	    	"GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+	    	"GroupMode": "Include",
+	    	"Intent": "Available",
+	    	"Notification": "showAll"
+	    },
+        {
             "Type": "Group",
             "GroupName": "WPS-LE-DEVICE-APPL-WIN-GoogleChrome",
             "Groupdescription": "Test Groups for IAF LE Smoke testing",
@@ -78,9 +87,9 @@
         },
         {
             "Type": "IATGroup",
-            "GroupName": "WPS-P-AAD-APPL-GoogleChrome",
+            "GroupName": "WPS-QS-AAD-APPL-GoogleChrome",
             "Groupdescription": "QS group for Google Chrome",
-            "GroupID": "6a9726c5-96aa-4948-95da-256c21fee26c",
+            "GroupID": "fb025ea4-922e-4a75-9c70-e0eacff313e1",
             "GroupMode": "Include",
             "Intent": "Required",
             "Notification": "showAll",
@@ -89,9 +98,9 @@
         },
         {
             "Type": "AOTGroup",
-            "GroupName": "WPS-P-AAD-APPL-GoogleChrome",
+            "GroupName": "WPS-QS-AAD-APPL-GoogleChrome",
             "Groupdescription": "QS group for Google Chrome",
-            "GroupID": "6a9726c5-96aa-4948-95da-256c21fee26c",
+            "GroupID": "fb025ea4-922e-4a75-9c70-e0eacff313e1",
             "GroupMode": "Include",
             "Intent": "Required",
             "Notification": "showAll",

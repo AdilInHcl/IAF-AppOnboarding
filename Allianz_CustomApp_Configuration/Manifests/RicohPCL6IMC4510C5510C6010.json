@@ -1,0 +1,20 @@
+{
+	"Name": "PCL6IMC4510C5510C6010",
+	"Source": "https://www.ricoh.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM4234-Ricoh-PCL6IMC4510C5510C6010/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.zip",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

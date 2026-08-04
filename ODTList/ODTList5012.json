@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "MQExplorer",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "IBM",
+      "AppSource": "Evergreen",
+      "AppID": "IBMMQEXPLORER",
+      "AppFolderName": "IBMMQEXPLORER",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }   
+      ]
+    }
+  ]
+}

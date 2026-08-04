@@ -1,0 +1,20 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "PhraseExpress",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "BartelsMedia",
+            "AppSource": "Winget",
+            "AppID": "BartelsMedia.PhraseExpress",
+            "AppFolderName": "BartelsMedia_PhraseExpress",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }
+				                                                              
+            ]           
+        }  
+    ]
+}

@@ -1,0 +1,21 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "HyRAM",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "SandiaNationalLaboratories",
+      "AppSource": "Evergreen",
+      "AppID": "HyRAM",
+      "AppFolderName": "HyRAM",
+      "AppDependency": "Yes",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Sandia National Laboratories\\HyRAM\\HyRAM.lnk",
+          "ProcessName": "HyRAM.exe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SafeNetAuthenticationClient",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Thales",
+      "AppSource": "Winget",
+      "AppID": "Thales.SafeNetAuthenticationClient",
+      "AppFolderName": "SafeNetAuthenticationClient",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\SafeNet\\SafeNet Authentication Client.lnk", 
+          "ProcessName": "SACTools.exe"
+        },
+
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\SafeNet\\SafeNet Authentication Client Tools.lnk",
+          "ProcessName": "SACMonitor.exe"
+        }
+      ]
+    }
+  ]
+}

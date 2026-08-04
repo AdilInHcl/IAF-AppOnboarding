@@ -1,0 +1,31 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "Firefox",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Mozilla",
+            "AppSource": "Evergreen",
+            "AppID": "MozillaFirefox",
+            "AppFolderName": "MozillaFirefox",
+			"FilterOptions": [
+                {
+                    "Type": "exe",
+                    "Architecture": "x64",
+                    "Channel": "Extended Support Next",
+                    "Language": "en-US"
+
+                }
+            ],
+			"AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox Private Browsing.lnk",
+                    "ProcessName": "WindowsTime"
+                },
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox.lnk",
+                    "ProcessName": "WindowsTime2"
+                }     
+            ]
+        }   
+    ]
+}

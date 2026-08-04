@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "BusinessOnlineTransaction",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Fubon",
+            "AppSource": "Evergreen",
+            "AppID": "FubonBusinessOnline",
+            "AppFolderName": "FubonBusinessOnline",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        }  
+    ]
+}

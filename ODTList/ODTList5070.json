@@ -1,0 +1,24 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "StrawberryPerl",
+      "IntuneAppNamingConvention": "AppNameAppVersion",
+      "AppPublisher": "StrawberryPerl",
+      "AppSource": "Winget",
+      "AppID": "StrawberryPerl.StrawberryPerl",
+      "AppFolderName": "StrawberryPerl",
+      "AppPath": 
+        [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+        ]
+    }
+  ]
+}
+      
+    
+  
+

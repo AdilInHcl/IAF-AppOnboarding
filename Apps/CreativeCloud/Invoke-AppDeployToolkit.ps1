@@ -122,7 +122,7 @@ $adtSession = @{
     DeployAppScriptFriendlyName = $MyInvocation.MyCommand.Name
     DeployAppScriptParameters = $PSBoundParameters
     DeployAppScriptVersion = '4.1.5'
-    DeployAppScriptDate = '2026-2-11'     # Do not modify the DATE here, it should be 2026-2-11
+    DeployAppScriptDate = '2026-02-11'
 }
 
 function Install-ADTDeployment
@@ -137,6 +137,8 @@ function Install-ADTDeployment
     ##================================================
     $adtSession.InstallPhase = "Pre-$($adtSession.DeploymentType)"
 
+    Show-ADTInstallationWelcome -CloseProcesses @{Name ="armsvc"} -Silent 
+
     ## Show Welcome Message, close processes if specified, allow up to 3 deferrals, verify there is enough disk space to complete the install, and persist the prompt.
     if($Nodefer){
       $Defertime = 900
@@ -146,6 +148,7 @@ function Install-ADTDeployment
         $Defertime = 900
         $DeferCount = 1
     }
+ 
     $saiwParams = @{
         AllowDefer = $true
         DeferTimes = $DeferCount
@@ -160,22 +163,29 @@ function Install-ADTDeployment
         Show-ADTInstallationWelcome @saiwParams
     }
        
-
     ## <Perform Pre-Installation tasks here>
-
-
+    
     #Previous version uninstallation
     $ARP = Get-ADTApplication -Name 'Adobe Creative Cloud' | Where-Object { $_.SystemComponent -like "False" }
-
-    if (Compare-version $($adtSession.AppVersion) $ARP.DisplayVersion "le") {
+    if($ARP){
+    $versionInstalled = $ARP.DisplayVersion
+    $versionsplit = $versionInstalled.Split(".")
+    if($versionsplit.Count -ge 5){
+    $versiontrimmed = "$($versionsplit[0]).$($versionsplit[1]).$($versionsplit[2]).$($versionsplit[3])"
+     if ([version]$($adtSession.AppVersion) -le [version]$versiontrimmed) {
     Write-ADTLogEntry -Message "Adobe Creative Cloud app with the same or higher version found, skipping installation"
     Close-ADTSession -ExitCode 0
     }
-
-
+    }else{
+     if ([version]$($adtSession.AppVersion) -le [version]$ARP.DisplayVersion) {
+    Write-ADTLogEntry -Message "Adobe Creative Cloud app with the same or higher version found, skipping installation"
+    Close-ADTSession -ExitCode 0
+    }
+    }
+    
     Uninstall-ADTApplication -Name "Adobe Creative Cloud" -ApplicationType 'EXE'  -ArgumentList "-u"
     Uninstall-ADTApplication -Name "Adobe Creative Cloud" -ApplicationType 'MSI'
-
+    }
     #Cleanup
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\0255_Adobe_CreativeCloud_5.9.0.0372_PKG_R02'
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\954_Adobe_CreativeCloud_6.4.0.361_PKG_R1'
@@ -218,28 +228,8 @@ function Install-ADTDeployment
 
     ##All user's configuration will be handled only with this if condition
     If($Platform -eq "RAPPS"){
-        <#Write-ADTLogEntry -message "Platform - $Platform User configuration is being applied"
-        
-        #####RAPPS User config####
-
- 
-        #####All the ps1 file should be copied ########
-        If(Test-Path "$envProgramdata\RAPPS_userconfig\$($adtSession.APPID_Short)\"){}
-        else{
-            New-ADTFolder -LiteralPath "$envProgramdata\RAPPS_userconfig\$($adtSession.APPID_Short)\"
         }
-
-        Copy-ADTFile -Path "$($adtSession.DirFiles)\RAPPS\*" -Destination "$envProgramdata\RAPPS_userconfig\$($adtSession.APPID_Short)\"#>
-    }
-    else{
-       <# Write-ADTLogEntry -Message "Applying user configuration for AMC/AVCC."
-        
-        ##### User config ###########
-        
-        ##### For all user related configuration in AMC & AVCC, config should be handled for Default profile also (If it's a Coreapp or It's for Device base Installation)
-        #>
-		
-		
+    else{	
     }
 
 
@@ -252,19 +242,27 @@ function Install-ADTDeployment
     #Reconfigure shortcuts
     Remove-ADTFile -Path "$envCommonDesktop\Adobe Creative Cloud.lnk"
 
-    #Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Appx' -Name 'AllowAllTrustedApps' -Type 'DWord' -Value '1'
-
     #Hiding Remove button in AddRemovePrograms
     $ARPs = Get-ADTApplication -Name "Adobe Creative Cloud" | Where-Object { $_.SystemComponent -like "False" }
     ForEach ($ARP in $ARPs){If ($($ARP.UninstallKey)) {
         Set-ADTRegistryKey -Key "$($ARP.UninstallKey)" -Name "NoModify" -Value "1" -Type DWord 
         Set-ADTRegistryKey -Key "$($ARP.UninstallKey)" -Name "NoRemove" -Value "1" -Type DWord}}
 
-    if (Compare-version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq") {
-        Branding-Key -Action "Create"
-        If($Platform -eq "RAPPS"){ Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\$($adtSession.AppVendor)_$($adtSession.AppName)_PKG" -Name "Platform" -Value "AMC & AVC & RAPPS" -Type String }
-    }else{Write-ADTLogEntry -Message "Adobe Creative Cloud app not found, Skipping Branding creation"}
-
+    $ARPs
+    $versionInstalled = $ARPs.DisplayVersion
+    $versionsplit = $versionInstalled.Split(".")
+    if($versionsplit.Count -ge 5){
+        $versiontrimmed = "$($versionsplit[0]).$($versionsplit[1]).$($versionsplit[2]).$($versionsplit[3])" 
+        if ([version]$($adtSession.AppVersion) -eq [version]$versiontrimmed) {
+            Branding-Key -Action "Create"
+            If($Platform -eq "RAPPS"){ Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\$($adtSession.AppVendor)_$($adtSession.AppName)_PKG" -Name "Platform" -Value "AMC & AVC & RAPPS" -Type String }
+        }else{Write-ADTLogEntry -Message "Adobe Creative Cloud app not found, Skipping Branding creation"}  
+    }else{
+        if ([version]$($adtSession.AppVersion) -eq [version]$ARPs.DisplayVersion) {
+            Branding-Key -Action "Create"
+            If($Platform -eq "RAPPS"){ Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\$($adtSession.AppVendor)_$($adtSession.AppName)_PKG" -Name "Platform" -Value "AMC & AVC & RAPPS" -Type String }
+        }else{Write-ADTLogEntry -Message "Adobe Creative Cloud app not found, Skipping Branding creation"}
+    }
         
 }
 
@@ -281,29 +279,7 @@ function Uninstall-ADTDeployment
     $adtSession.InstallPhase = "Pre-$($adtSession.DeploymentType)"
 
     ## If there are processes to close, show Welcome Message with a 10 minutes countdown before automatically closing.
-    <#if($Nodefer){
-      $Defertime = 900
-      $DeferCount = 0  
-     
-    }else{
-        $Defertime = 900
-        $DeferCount = 1
-    }
- 
-    $saiwParams = @{
-        AllowDefer = $true
-        DeferTimes = $DeferCount
-        CheckDiskSpace = $true
-        PersistPrompt = $true
-        ForceCountdown = $Defertime
-    }
-    if ($adtSession.AppProcessesToClose.Count -gt 0)
-    {
-        $saiwParams.Add('CloseProcesses', $adtSession.AppProcessesToClose)
- 
-        Show-ADTInstallationWelcome @saiwParams
-    }#>
-
+    
     Show-ADTInstallationWelcome -CloseProcesses @{Name ="Adobe CEF Helper"}, @{Name ="Adobe Desktop Service"}, @{Name ="AdobeIPCBroker"}, @{Name ="AdobeUpdateService"}, @{Name ="armsvc"}, @{Name ="CCLibrary"}, @{Name ="CCXProcess"}, @{Name ="CoreSync"}, @{Name ="Creative Cloud Helper"}, @{Name ="Creative Cloud"}, @{Name ="Adobe Crash Processor"} -Silent
 
     ## <Perform Pre-Uninstallation tasks here>
@@ -349,10 +325,9 @@ function Uninstall-ADTDeployment
     #<Remove Branding Registry>
     ##==========================
         
-    $ARPs = Get-ADTApplication -Name 'Adobe Creative Cloud' | Where-Object { $_.SystemComponent -like "False" }
-    if (Compare-version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq") {Write-ADTLogEntry -Message "Adobe Creative Cloud app found, Skipping Branding deletion"}
-    else{Branding-Key -Action "Delete"}
-    
+    $ARPs = Get-ADTApplication -Name 'Adobe Creative Cloud' | Where-Object { $_.SystemComponent -like "False" } 
+        if($ARPs){Write-ADTLogEntry -Message "Adobe Creative Cloud app found, Skipping Branding deletion"}
+        else{Branding-Key -Action "Delete"}    
 
     
 }

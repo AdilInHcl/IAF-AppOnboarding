@@ -1,14 +1,9 @@
 {
     "Apps": [
             {
-                "IntuneAppName":  "Peazip",
-                "AppPublisher":  "Giorgiotani",
+                "IntuneAppName":  "ViceVersaPro",
+                "AppPublisher":  "TGRMN",
                 "AppSetupVersion":  ""
-            },
-            {
-                "IntuneAppName":  "Peazip",
-                "AppPublisher":  "Giorgiotani",
-                "AppSetupVersion":  ""
-            }
+            }           
         ]
 }

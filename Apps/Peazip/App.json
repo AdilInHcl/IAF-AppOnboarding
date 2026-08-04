@@ -27,6 +27,20 @@
         "ScopeTagName":  [
             "AMC",
             "Service_AVC"
+        ],
+        "DependencyAppList": [
+            {
+                "FamilyID": "FAM2840"
+            },
+            {
+                "FamilyID": "FAM4267"
+            },
+            {
+                "FamilyID": "FAM1947"
+            },
+            {
+                "FamilyID": "FAM3971"
+            }
         ]
     },
     "Program": {

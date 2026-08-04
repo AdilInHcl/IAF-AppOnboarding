@@ -27,7 +27,21 @@
         "ScopeTagName":  [
             "AMC",
             "Service_AVC"
-        ]
+        ],
+        "DependencyAppList": [
+      {
+        "DisplayName": "Microsoft VC++ Redist x86 14.51.36231.0",
+        "AppId": "81e21800-8188-4462-ba87-0f2d06f2fcc6"
+      },
+      {
+        "DisplayName": "Microsoft VC++ Redist x64 14.51.36231.0",
+        "AppId": "f0f7c00b-4214-45d8-958b-4d8c4a7e5e0a"
+      },
+      {
+        "DisplayName": "Microsoft Windows Desktop Runtime 32bit 8.0.27",
+        "AppId": "dbcb22d2-a8bd-416a-892d-42b55d014b54"
+      }
+    ]
     },
     "Program": {
         "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
@@ -44,16 +58,22 @@
     ],
     "DetectionRule": [
         {
-            "Type": "File",
-            "DetectionMethod": "Version",
-            "Path": "C:\\Program Files (x86)\\Citrix\\ICA Client\\Legacy",
-            "FileOrFolder": "CDViewer.exe",
-            "Operator": "greaterThanOrEqual",
-            "VersionValue": "<replaced_by_pipeline>",
-            "Check32BitOn64System": "false"
+            "Type": "Script",
+            "ScriptFile": "detection.ps1",
+            "EnforceSignatureCheck": "false",
+            "RunAs32Bit": "false"
         }
     ],
     "Assignment": [
+  {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+   },
    {
         "Type": "Group",
         "GroupName": "WPS-QS-AAD-APPL-IAFProd-TestGroup",

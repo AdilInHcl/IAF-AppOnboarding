@@ -111,7 +111,7 @@ $adtSession = @{
     APPID_Short = ""
 	InstallerName = '###SETUPFILENAME###'
     AppID = '###APPID###'
-    FamilyID = '###FAMILYID###'
+    FamilyID = 'FAM3640'
     Platform = 'AMC and AVC'
 
     # Install Titles (Only set here to override defaults set by the toolkit).
@@ -151,8 +151,7 @@ function Install-ADTDeployment
         AllowDefer = $true
         DeferTimes = $DeferCount
         CheckDiskSpace = $true
-        PersistPrompt = $true
-        CustomText = $true
+        PersistPrompt = $true        
         ForceCountdown = $Defertime
     }
     if ($adtSession.AppProcessesToClose.Count -gt 0)
@@ -170,8 +169,7 @@ function Install-ADTDeployment
     
     $version = Get-Appxpackage -Allusers -Name Claude | Select-Object -ExpandProperty Version
     if(([version]$version -lt [version]$adtSession.AppVersion) -and ($null -ne $version)){	
-        Get-AppxPackage "Claude" -AllUsers | Where-Object { $_.Version -ne $adtSession.AppVersion } | Remove-AppxPackage
-
+        #Get-AppxPackage "Claude" -AllUsers | Where-Object { $_.Version -ne $adtSession.AppVersion } | Remove-AppxPackage
         Write-ADTLogEntry -Message "Installed Version $($version) is less than packaged version. Hence, proceeding with Claude app upgrade."
     }	
 
@@ -201,10 +199,24 @@ function Install-ADTDeployment
     # Installation    
     
 	$version = Get-Appxpackage -Allusers -Name Claude | Select-Object -ExpandProperty Version
-    if(($version -lt $adtSession.AppVersion))
+    if(([version]$version -lt [version]$adtSession.AppVersion))
 	{
         if($null -eq $version){
-        Write-ADTLogEntry -Message "No version of Claude installed in the device. Hence, proceeding with Claude application installation."
+            Write-ADTLogEntry -Message "No version of Claude Desktop installed in the device. Hence, proceeding with Claude application installation."
+        }else{
+
+            Write-ADTLogEntry -Message "Old version of Claude Desktop installed in the device. Hence, proceeding with Claude application uninstallation of old version."
+
+            Set-NonRemovableAppsPolicy -Online -PackageFamilyName Claude_pzs8sxrjxfjjc -NonRemovable 0 -ErrorAction SilentlyContinue    
+
+            Start-Sleep -Seconds 5
+	        $test = Get-AppxPackage -name "Claude"
+            foreach ($app in $test)
+	        {
+	        	Remove-AppxPackage -Package $app.PackageFullname
+            }
+	        	
+            Get-AppxPackage "Claude" -AllUsers | Remove-AppxPackage -AllUsers  
         }	
 		
 		Stop-Process -Name "Claude" -Force -ErrorAction SilentlyContinue
@@ -226,14 +238,20 @@ function Install-ADTDeployment
         Update-ADTDesktop
         
         Start-Sleep -Seconds 20
+
+        Write-ADTLogEntry -Message "Installing Claude Desktop"
         
         Add-AppxProvisionedPackage -Online -PackagePath "$($adtSession.DirFiles)\Claude.msix" -SkipLicense
 
         Write-ADTLogEntry -Message "Claude installed Successfully"
         
 		Start-Sleep -Seconds 20
+
+        Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude" -Name "disableAutoUpdates" -Value 1 -Type DWORD
 		
-		Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Appx" -Name "AllowAllTrustedApps" -Value "0" -Type DWORD -ErrorAction SilentlyContinue
+        Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude" -Name "isLocalDevMcpEnabled" -Value 0 -Type DWORD
+
+		Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Appx" -Name "AllowAllTrustedApps" -Value "0" -Type DWORD -ErrorAction SilentlyContinue        
 		
 		Start-Sleep -Seconds 10
       
@@ -260,7 +278,8 @@ function Install-ADTDeployment
     ## Create Branding Key
     ##=====================
     $version = Get-Appxpackage -Allusers -Name Claude | Select-Object -ExpandProperty Version
-    if(([version]$version -eq [version]$adtSession.AppVersion))
+    
+    if(Compare-Version $($adtSession.AppVersion) $version "eq")
     {
 	    Branding-Key -Action "Create"    
         Remove-Item -Path "$env:SystemDrive\Temp\Claudemsix.cer" -Force -ErrorAction SilentlyContinue
@@ -336,10 +355,11 @@ function Uninstall-ADTDeployment
     ##=====================
     ## Remove Branding Key
     ##=====================
-    $version = Get-Appxpackage -Allusers -Name MSteams | Select-Object -ExpandProperty Version
-    if(($version -eq $adtSession.AppVersion))
+    $version = Get-Appxpackage -Allusers -Name "Claude" | Select-Object -ExpandProperty Version
+    if(Compare-Version $($adtSession.AppVersion) $version "eq")
     {}else{
         Branding-Key -Action "Delete"
+        Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude"
     }
     
 }

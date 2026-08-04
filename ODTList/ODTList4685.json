@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "ALOHA",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "NOAA",
+            "AppSource": "Evergreen",
+            "AppID": "ALOHA",
+            "AppFolderName": "ALOHA",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\ALOHA\\ALOHA.lnk",
+                    "ProcessName": "ALOHA.EXE"
+                }     
+            ]           
+        }  
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "Nodejs_22",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Nodejs",
+            "AppSource": "Winget",
+            "AppID": "OpenJS.NodeJS.22",
+            "AppFolderName": "NodeJS_22",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        }  
+    ]
+}

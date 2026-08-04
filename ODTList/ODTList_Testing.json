@@ -1,0 +1,44 @@
+{
+  "Apps": 
+  [
+    {
+        "IntuneAppName": "Peazip",
+        "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+        "AppPublisher": "Giorgiotani",
+        "AppSource": "Winget",
+        "AppDependency": "Yes",
+        "AppID": "Giorgiotani.Peazip",
+        "AppFolderName": "Peazip",
+        "AppPath": [
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\PeaZip.lnk",
+                "ProcessName": "peazip.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\PeaZip on the Web.lnk",
+                "ProcessName": "msedge.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\Open as archive.lnk",
+                "ProcessName": "peazip.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\Extract....lnk",
+                "ProcessName": "peazip.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\Extract here (smart new folder).lnk",
+                "ProcessName": "peazip.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\Configure PeaZip.lnk",
+                "ProcessName": "peazip.exe"
+            },
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PeaZip\\Add to archive....lnk",
+                "ProcessName": "Configure PeaZip.exe"
+            }
+        ]
+    }
+  ]
+}

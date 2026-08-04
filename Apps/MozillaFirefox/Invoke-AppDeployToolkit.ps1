@@ -98,7 +98,7 @@ $adtSession = @{
     AppVendor = '###APPPUBLISHER###'
     AppName = '###INTUNEAPPNAME###'
     AppVersion = '###VERSION###'
-    AppArch = 'x86'
+    AppArch = 'x64'
     AppLang = 'EN'
     AppRevision = '01'
     AppSuccessExitCodes = @(0)
@@ -111,7 +111,7 @@ $adtSession = @{
     APPID_Short = ""
 	InstallerName = '###SETUPFILENAME###'
     AppID = '###APPID###'
-    FamilyID = '###FAMILYID###'
+    FamilyID = 'FAM2121'
     Platform = 'AMC and AVC'
 
     # Install Titles (Only set here to override defaults set by the toolkit).
@@ -162,94 +162,189 @@ function Install-ADTDeployment
 
     ## <Perform Pre-Installation tasks here>
 
-
-    ################################ Uninstall Firefox Apps version less that 140.0.0 & greater than or equal to 141.0.0 until 2026Q3 #############################
-    
-    
-    $displayver = Get-ADTApplication -Name "*Mozilla Firefox*"
-    $DisplayVer = $displayver.DisplayVersion
-    If (($null -ne $displayver)){ 
-    If (([version]$DisplayVer -lt [version]"140.0.0") -or ([version]$DisplayVer -lt [version]$($adtSession.AppVersion))){
-        Uninstall-ADTApplication -Name "*Mozilla Firefox*" -ApplicationType 'MSI'
-        Uninstall-ADTApplication -Name "*Mozilla Firefox*" -ApplicationType 'EXE' -ArgumentList "/S"
-        Start-Sleep -Seconds 10
- 
-        function Get-ProcessRunning {
-            param (
-            [string]$ProcessName
-            )
-            $process = Get-Process -Name $ProcessName -ErrorAction SilentlyContinue
-            return $process
-            }
-        $processName = "Firefox" 
-        Write-ADTLogEntry "Waiting for the process '$processName' to stop..."
-        while (Get-ProcessRunning -ProcessName $processName) {
-            Start-Sleep -Seconds 5 
-        }
-        Write-ADTLogEntry "Process '$processName' has stopped. Proceeding with Installation..."
-        }
-        }
-        
-                    
-                    
-                    
-
-    ################################################################# Uninstallation of User installed Apps #######################################################################
-    $LogU = Get-ADTLoggedOnUser
-    $currentUserSID = $LogU.SID #Logged in user SID
-    $registryPaths = @(
-        "Registry::HKEY_USERS\$currentUserSID\Software\Microsoft\Windows\CurrentVersion\Uninstall",
-        "Registry::HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+    $directories = @(
+        "$envProgramFiles\Mozilla Firefox",
+        "$envProgramFilesX86\Mozilla Firefox"
     )
-    $uninstallString = $null
-    $diplayver = $null
-    foreach ($registryPath in $registryPaths) {
-        $subkeys = Get-ChildItem -Path $registryPath -ErrorAction SilentlyContinue
-        foreach ($subkey in $subkeys) {
-            #$fullkey = $registryPath + "\" + $subkey
-            $displayName = Get-ItemProperty -Path $subkey.PSPath -Name "DisplayName" -ErrorAction SilentlyContinue
-        
-            if ($displayName -like "*Mozilla Firefox*") {
-                $uninstallString = Get-ItemProperty -Path $subkey.PSPath -Name "UninstallString" -ErrorAction SilentlyContinue
-                $diplayver = Get-ItemProperty -Path $subkey.PSPath -Name "DisplayVersion" -ErrorAction SilentlyContinue
-                $DisplayVer = $diplayver.DisplayVersion
+
+    $hasContent = $false
+
+    foreach ($dir in $directories) {
+        if (Test-Path $dir) {
+            if ((Get-ChildItem -Path $dir -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object).Count -gt 0) {
+                $hasContent = $true
                 break
             }
         }
-        
-        if ($uninstallString) {
-                break
-            }
-        }
-    
-    if ($uninstallString) {
-        $uninstallCommand = $uninstallString.UninstallString + " /S"
-        if (($uninstallString -like "*.exe*") -and ($uninstallString -notlike "*Msiexec.exe*")) {
-        Try{
-        Start-ADTProcess -FilePath "cmd.exe" -ArgumentList "/c `"$uninstallCommand`"" -CreateNoWindow
-        while (Get-ProcessRunning -ProcessName $processName) { Start-Sleep -Seconds 5 }
-        Remove-ADTFile -Path "HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*"
-        Remove-ADTFile -Path "HKEY_USERS\$currentUserSID\Software\\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*"
-        Write-ADTLogEntry -Message "Uninstalled User installed Firefox(EXE) - $DisplayVer"
-        Write-ADTLogEntry -Message "Uninstall Command used - $uninstallCommand"
-        }Catch{
-        Write-ADTLogEntry -Message "Uninstallation of user installed Firefox failed: $_ "
-        }
-    }else { Write-ADTLogEntry -Message "No Standard User installed Mozilla Firefox app found." }
-    } else {
-        Write-ADTLogEntry -Message "No Standard User installed Mozilla Firefox app found."
     }
 
+    if ($hasContent) {
+        Write-ADTLogEntry -Message "Mozilla folders detected with content. Proceeding with uninstallation."
 
-    ######################################################################### Uninstallation Ends ###################################################################################
+        ################################ Uninstall Firefox Apps version less that 140.0.0 & greater than or equal to 141.0.0 until 2026Q3 #############################
+        
+        
+        $displayver = Get-ADTApplication -Name "*Mozilla Firefox*"
+        $DisplayVer = $displayver.DisplayVersion
+        If (($null -ne $displayver)){ 
+        If (([version]$DisplayVer -lt [version]"140.0.0") -or ([version]$DisplayVer -lt [version]$($adtSession.AppVersion))){
+            Uninstall-ADTApplication -Name "*Mozilla Firefox*" -ApplicationType 'MSI'
+            Uninstall-ADTApplication -Name "*Mozilla Firefox*" -ApplicationType 'EXE' -ArgumentList "/S"
+            Start-Sleep -Seconds 10
+    
+            function Get-ProcessRunning {
+                param (
+                [string]$ProcessName
+                )
+                $process = Get-Process -Name $ProcessName -ErrorAction SilentlyContinue
+                return $process
+                }
+            $processName = "Firefox" 
+            Write-ADTLogEntry "Waiting for the process '$processName' to stop..."
+            while (Get-ProcessRunning -ProcessName $processName) {
+                Start-Sleep -Seconds 5 
+            }
+            Write-ADTLogEntry "Process '$processName' has stopped. Proceeding with Installation..."
+            }
+            }
+              
+                        
 
-    #Cleanup
+        ################################################################# Uninstallation of User installed Apps #######################################################################
+        $LogU = Get-ADTLoggedOnUser
+        $currentUserSID = $LogU.SID #Logged in user SID
+        $registryPaths = @(
+            "Registry::HKEY_USERS\$currentUserSID\Software\Microsoft\Windows\CurrentVersion\Uninstall",
+            "Registry::HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+        )
+        $uninstallString = $null
+        $diplayver = $null
+        foreach ($registryPath in $registryPaths) {
+            $subkeys = Get-ChildItem -Path $registryPath -ErrorAction SilentlyContinue
+            foreach ($subkey in $subkeys) {
+                #$fullkey = $registryPath + "\" + $subkey
+                $displayName = Get-ItemProperty -Path $subkey.PSPath -Name "DisplayName" -ErrorAction SilentlyContinue
+            
+                if ($displayName -like "*Mozilla Firefox*") {
+                    $uninstallString = Get-ItemProperty -Path $subkey.PSPath -Name "UninstallString" -ErrorAction SilentlyContinue
+                    $diplayver = Get-ItemProperty -Path $subkey.PSPath -Name "DisplayVersion" -ErrorAction SilentlyContinue
+                    $DisplayVer = $diplayver.DisplayVersion
+                    break
+                }
+            }
+            
+            if ($uninstallString) {
+                    break
+                }
+            }
+        
+        if ($uninstallString) {
+            $uninstallCommand = $uninstallString.UninstallString + " /S"
+            if (($uninstallString -like "*.exe*") -and ($uninstallString -notlike "*Msiexec.exe*")) {
+            Try{
+            Start-ADTProcess -FilePath "cmd.exe" -ArgumentList "/c `"$uninstallCommand`"" -CreateNoWindow
+            while (Get-ProcessRunning -ProcessName $processName) { Start-Sleep -Seconds 5 }
+            Remove-ADTRegistryKey -Key "HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -ErrorAction SilentlyContinue
+            Remove-ADTRegistryKey -Key "HKEY_USERS\$currentUserSID\Software\\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -ErrorAction SilentlyContinue
+            Write-ADTLogEntry -Message "Uninstalled User installed Firefox(EXE) - $DisplayVer"
+            Write-ADTLogEntry -Message "Uninstall Command used - $uninstallCommand"
+            }Catch{
+            Write-ADTLogEntry -Message "Uninstallation of user installed Firefox failed: $_ "
+            }
+        }else { Write-ADTLogEntry -Message "No Standard User installed Mozilla Firefox app found." }
+        } else {
+            Write-ADTLogEntry -Message "No Standard User installed Mozilla Firefox app found."
+        }
+
+
+        ######################################################################### Uninstallation Ends ###################################################################################
+
+        #Cleanup
+
+        $directoryInfo = "$envProgramFilesX86\Mozilla Maintenance Service"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $directoryInfo = "$envProgramFiles\Mozilla Maintenance Service"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $directoryInfo = "$envProgramFiles\Mozilla Firefox"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $directoryInfo = "$envProgramFilesX86\Mozilla Firefox"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $uninstallPaths = @(
+            'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'
+        )
+
+        foreach ($path in $uninstallPaths) {
+            Get-ChildItem -Path $path -ErrorAction SilentlyContinue |
+            Where-Object {
+                $_.PSChildName -like "Mozilla Firefox*"
+            } |
+            ForEach-Object {
+                
+                Remove-ADTRegistryKey -Key $_.PsPath -Recurse -ErrorAction SilentlyContinue
+            }
+        }
+
+        Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+        Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+    }
+    else {
+        Write-ADTLogEntry -Message "Mozilla folders are empty or not present. Removing leftover directories."
+
+        foreach ($dir in $directories) {
+            Remove-ADTFolder -Path $dir -ErrorAction SilentlyContinue
+        }
+
+        $directoryInfo = "$envProgramFilesX86\Mozilla Maintenance Service"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $directoryInfo = "$envProgramFiles\Mozilla Maintenance Service"
+        if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+        {
+            Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+        }
+
+        $uninstallPaths = @(
+            'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'
+        )
+
+        foreach ($path in $uninstallPaths) {
+            Get-ChildItem -Path $path -ErrorAction SilentlyContinue |
+            Where-Object {
+                $_.PSChildName -like "Mozilla Firefox*"
+            } |
+            ForEach-Object {
+                
+                Remove-ADTRegistryKey -Key $_.PsPath -Recurse -ErrorAction SilentlyContinue
+            }
+        }
+
+        Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+        Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+    }
 
     $LogU = Get-ADTLoggedOnUser
     $LUname = $LogU.Username #Logged in username
-
-    Remove-ADTFile -Path "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -Recurse
-    Remove-ADTFile -Path "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -Recurse
 
     Remove-ADTFolder -Path "$envProgramData\Microsoft\Windows\Start Menu\Programs\Mozilla Firefox" 
     Remove-ADTFile -Path "$envSystemdrive\Users\Public\Desktop\Firefox.lnk"
@@ -259,18 +354,16 @@ function Install-ADTDeployment
 
 
     Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Environment' -Name 'MOZ_CRASHREPORTER_DISABLE'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1016_Mozilla_Firefox_128.6_PKG_R1'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\716_Mozilla_Firefox_128.0_PKG_R1'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\302_Mozilla_Firefox_115.3.1_PKG_R2'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1016_Mozilla_Firefox_128.6_PKG_R1'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1356_Mozilla_Firefox_128.9.0_PKG_R1'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1356_Mozilla_Firefox_128.9.0_PKG_R2'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1762_Mozilla_Firefox_140.0_PKG_R1'
-    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1762_Mozilla_Firefox_140.0_PKG_R2'
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1016_Mozilla_Firefox_128.6_PKG_R1' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\716_Mozilla_Firefox_128.0_PKG_R1' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AMC\Packages\302_Mozilla_Firefox_115.3.1_PKG_R2' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1016_Mozilla_Firefox_128.6_PKG_R1' -ErrorAction SilentlyContinue 
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1356_Mozilla_Firefox_128.9.0_PKG_R1' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1356_Mozilla_Firefox_128.9.0_PKG_R2' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1762_Mozilla_Firefox_140.0_PKG_R1' -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\1762_Mozilla_Firefox_140.0_PKG_R2' -ErrorAction SilentlyContinue
     #Get-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\" | Where-Object { $_.PSChildName -like "1762_*" } | ForEach-Object { Remove-ADTRegistryKey -Key $_.PSPath }
  
-
-
 
     ##================================================
     ## MARK: Install
@@ -397,11 +490,11 @@ function Install-ADTDeployment
             
         #deleting the updater empty folders
         #if ((Get-ChildItem -Path "$envProgramFilesX86\Mozilla\TEST" -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0) { Remove-ADTFolder -Path "$envProgramFilesX86\TEST" }
-    $ARPs = Get-ADTApplication -Name 'Mozilla Firefox ESR*'
+    $ARPs = Get-ADTApplication -Name "Mozilla Firefox ESR*"
     if (Compare-Version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq") {
         Branding-Key -Action "Create"
         If($Platform -eq "RAPPS"){ Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\AllianzPackages\$($adtSession.AppVendor)_$($adtSession.AppName)_PKG" -Name "Platform" -Value "AMC & AVC & RAPPS" -Type String }
-    }{Write-ADTLogEntry -Message "Firefox app found, Skipping Branding deletion"}
+    }{Write-ADTLogEntry -Message "Firefox app found, creating Branding key"}
     }
     else{Write-ADTLogEntry "Same or Higher version of Firefox Already installed"}
 
@@ -466,7 +559,6 @@ function Uninstall-ADTDeployment
 
     ## <Perform Uninstallation tasks here>
 
-
     $displayver = Get-ADTApplication -Name "*Mozilla Firefox*"
     If($null -ne $displayver){
     $DisplayVer = $displayver.DisplayVersion
@@ -527,8 +619,8 @@ function Uninstall-ADTDeployment
         Try{
         Start-ADTProcess -FilePath "cmd.exe" -ArgumentList "/c `"$uninstallCommand`"" -CreateNoWindow
         While (Get-Process -Name "firefox" -ErrorAction SilentlyContinue){ Start-Sleep -Seconds 5 }
-        Remove-ADTFile -Path "HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*"
-        Remove-ADTFile -Path "HKEY_USERS\$currentUserSID\Software\\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*"
+        Remove-ADTRegistryKey -Key "HKEY_USERS\$currentUserSID\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -ErrorAction SilentlyContinue
+        Remove-ADTRegistryKey -Key "HKEY_USERS\$currentUserSID\Software\\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -ErrorAction SilentlyContinue
         Write-ADTLogEntry -Message "Uninstalled User installed Firefox(EXE) - $DisplayVer"
         Write-ADTLogEntry -Message "Uninstall Command used - $uninstallCommand"
         }Catch{
@@ -540,25 +632,60 @@ function Uninstall-ADTDeployment
     }
 
 
-
-
     $LogU = Get-ADTLoggedOnUser
     $LUname = $LogU.Username #Logged in username
 
     #Cleanup
 
-    Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -Recurse
-    Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox*" -Recurse
+    $directoryInfo = "$envProgramFilesX86\Mozilla Maintenance Service"
+    if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+    {
+        Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+    }
+
+    $directoryInfo = "$envProgramFiles\Mozilla Firefox"
+    if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+    {
+        Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+    }
+
+    $directoryInfo = "$envProgramFilesX86\Mozilla Firefox"
+    if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+    {
+        Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+    }
+
+    $directoryInfo = "$envProgramFiles\Mozilla Maintenance Service"
+    if((Get-ChildItem $directoryInfo -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0)
+    {
+        Remove-ADTFolder -Path $directoryInfo -ErrorAction SilentlyContinue
+    }
+
+    $uninstallPaths = @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'
+    )
+
+    foreach ($path in $uninstallPaths) {
+        Get-ChildItem -Path $path -ErrorAction SilentlyContinue |
+        Where-Object {
+            $_.PSChildName -like "Mozilla Firefox*"
+        } |
+        ForEach-Object {
+            
+            Remove-ADTRegistryKey -Key $_.PsPath -Recurse -ErrorAction SilentlyContinue
+        }
+    }
+
+    Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+    Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\MozillaMaintenanceService" -ErrorAction SilentlyContinue
+
     Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\mozilla.org\Mozilla" -Name "CurrentVersion" -Type "String" -Value ''
     Remove-ADTFolder -Path "$envProgramData\Microsoft\Windows\Start Menu\Programs\Mozilla Firefox"
     Remove-ADTFile -Path "$envSystemdrive\Users\Public\Desktop\Firefox.lnk"
     Remove-ADTFile -Path "$envSystemdrive\Users\$LUname\Desktop\Firefox.lnk"
     Remove-ADTFile -Path "$envSystemdrive\Users\$LUname\Desktop\Firefox Private Browsing.lnk"
     Remove-ADTFile -Path "$envSystemdrive\Users\$LUname\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Firefox Private Browsing.lnk"
-    Remove-ADTFolder -Path "$envSystemdrive\Program Files\Mozilla Firefox\"
-
-
-    
 
     ##================================================
     ## MARK: Post-Uninstallation
@@ -570,7 +697,7 @@ function Uninstall-ADTDeployment
     ##==========================
     #<Remove Branding Registry>
     ##==========================
-   $ARPs = Get-ADTApplication -Name 'Mozilla Firefox ESR*'
+   $ARPs = Get-ADTApplication -Name "Mozilla Firefox ESR*"
     if (Compare-Version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq"){Write-ADTLogEntry -Message "Firefox app found, Skipping Branding deletion"}
     else{
         Branding-Key -Action "Delete"

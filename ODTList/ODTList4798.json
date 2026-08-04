@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "USCClient",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Corptax",
+      "AppSource": "Evergreen",
+      "AppID": "CorptaxUSCClient",
+      "AppFolderName": "CorptaxUSCClient",
+      "AppPath": [			
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }     
+      ]
+    }
+  ]
+}

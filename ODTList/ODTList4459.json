@@ -1,0 +1,18 @@
+{
+  "Apps": [                
+    {
+      "IntuneAppName": "UPDPCL6",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "HP",
+      "AppSource": "Evergreen",
+      "AppID": "HPUPDPCL6",
+      "AppFolderName": "HPUPDPCL6",
+      "AppPath": [			
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }     
+      ]           
+    }  
+  ]
+}

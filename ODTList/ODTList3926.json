@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "Convene",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Azeus",
+            "AppSource": "Evergreen",
+            "AppID": "Convene",
+            "AppFolderName": "Convene",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Convene\\Convene.lnk",
+                    "ProcessName": "Convene.exe"
+                }     
+            ]           
+        }  
+    ]
+}

@@ -61,6 +61,48 @@
              "Notification": "showAll",
              "FilterName": "",
              "FilterMode": ""
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-MicrosoftVisual",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "ec5f7ef4-3097-46c9-977e-df1967f09162",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-AAD-APPL-MSVIUSAL32BIT",
+            "Groupdescription": "QS group for Microsoft Visual C++ Redistributable x86",
+            "GroupID": "7a11650e-2221-4058-a8f9-0f2e7a58fd4a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-AAD-APPL-MSVIUSAL32BIT",
+            "Groupdescription": "QS group for Microsoft Visual C++ Redistributable x86",
+            "GroupID": "7a11650e-2221-4058-a8f9-0f2e7a58fd4a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
         } 
 	]
 }

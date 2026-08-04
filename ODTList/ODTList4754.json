@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "AdoDotNetDriver",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Exasol",
+          "AppSource": "Evergreen",
+          "AppID": "ExasolAdoDotNetDriver",
+          "AppFolderName": "ExasolAdoDotNetDriver",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        }   
+    ]
+}

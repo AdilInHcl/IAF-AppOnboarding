@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "TaskMining",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "UiPath",
+            "AppSource": "Evergreen",
+            "AppID": "UiPath_TaskMining",
+            "AppFolderName": "UiPath_TaskMining",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        }  
+    ]
+}

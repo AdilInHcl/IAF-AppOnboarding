@@ -1,0 +1,33 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Git",
+      "IntuneAppNamingConvention": "AppNameAppVersion",
+      "AppPublisher": "Git",
+      "AppSource": "Winget",
+      "AppID": "Git.Git",
+      "AppFolderName": "Git",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Git\\Git Bash.lnk",
+          "ProcessName": "git-bash.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Git\\Git CMD.lnk",
+          "ProcessName": "git-cmd.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Git\\Git GUI.lnk",
+          "ProcessName": "git-gui.exe"
+        }
+        
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

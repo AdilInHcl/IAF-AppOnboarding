@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "DriverforFEIGreader",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Feig",
+      "AppSource": "Evergreen",
+      "AppID": "DriverforFEIGreader",
+      "AppFolderName": "DriverforFEIGreader",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

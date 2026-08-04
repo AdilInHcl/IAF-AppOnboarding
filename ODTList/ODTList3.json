@@ -1,0 +1,26 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "VisualStudioCode",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "MicrosoftVisualStudioCode",
+            "AppFolderName": "VisualStudioCode",
+            "FilterOptions": [
+                {
+                    "Architecture": "x64",
+                    "Channel": "Stable",
+                    "Platform": "win32-x64"
+                }
+            ],
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Visual Studio Code\\Visual Studio Code.lnk",
+                    "ProcessName": "Code.exe"
+                }     
+            ]            
+        }
+
+    ]
+}

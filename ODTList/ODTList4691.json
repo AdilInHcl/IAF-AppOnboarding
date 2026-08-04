@@ -1,0 +1,19 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "VozNegocio",
+            "IntuneAppNamingConvention": "AppPublisherAppNameAppVersion",
+            "AppPublisher": "Vivo",
+            "AppSource": "Evergreen",
+            "AppID": "Vivo_VozNegocio",
+            "AppFolderName": "Vivo_VozNegocio",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }
+            ]
+        }
+    ]
+}

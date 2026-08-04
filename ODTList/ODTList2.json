@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "Acrobat Reader DC",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Adobe",
+            "AppSource": "Evergreen",
+            "AppID": "AdobeReader",
+            "AppFolderName": "AdobeReader",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Acrobat Reader.lnk",
+                    "ProcessName":  "AcroRd32.exe"
+                }     
+            ]
+        }   
+    ]
+}

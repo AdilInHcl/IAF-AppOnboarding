@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "NVDA",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "NVAccess",
+      "AppSource": "Winget",
+      "AppID": "NVAccess.NVDA",
+      "AppFolderName": "NVDA",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\NVDA\\NVDA.lnk",
+          "ProcessName": "nvda.exe"
+        }
+      ]
+    }
+  ]
+}

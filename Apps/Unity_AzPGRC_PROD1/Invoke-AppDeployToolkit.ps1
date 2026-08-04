@@ -166,7 +166,7 @@ function Install-ADTDeployment
     ############################################ Unity Variables Declaration for Installation ###################################################################
 
     #$ReleaseVersion = $($adtSession.AppVersion)
-    $Zipfile = Get-ChildItem -Path "$($adtSession.DirFiles)" -File -Recurse | Where-Object { $PSItem.Extension -like "*.zip"} | Sort-Object -Property "LastModified" -Descending | Select-Object -First 1
+    #$Zipfile = Get-ChildItem -Path "$($adtSession.DirFiles)" -File -Recurse | Where-Object { $PSItem.Extension -like "*.zip"} | Sort-Object -Property "LastModified" -Descending | Select-Object -First 1
     $UnityEnv = "PROD_1"
 
 
@@ -232,13 +232,15 @@ function Install-ADTDeployment
     }
 
     ## <Perform Installation tasks here>
-    try{
-        Write-ADTLogEntry -Message "Extracting the source files to InstallDir"
-        Expand-Archive -Path "$($adtSession.DirFiles)\$Zipfile" -DestinationPath "$envSystemDrive\Program Files (x86)\Unity_$($UnityEnv)" -Force
-    }Catch{
-        Write-ADTLogEntry -Message "Failed to Extract the source files"
-        Exit 1
-    }
+    Try{
+        Write-ADTLogEntry -Message "Copying source files to installation directory"
+        Copy-ADTFile -Path "$($adtSession.DirFiles)\*" -Destination "$envSystemDrive\Program Files (x86)\Unity_$($UnityEnv)" -Recurse
+        Write-ADTLogEntry -Message "Copying source files to installation directory completed"
+        }
+    Catch{
+          Write-ADTLogEntry -Message "Copying source files to installation directory failed"
+          Exit 1
+         }
 
     ##================================================
     ## MARK: Post-Install

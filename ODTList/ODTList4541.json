@@ -1,0 +1,22 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "EpsonScan2DS530",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Seiko",
+            "AppSource": "Evergreen",
+            "AppID": "SeikoEpsonScan2DS530",
+            "AppFolderName": "SeikoEpsonScan2DS530",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\EPSON\\Epson Scan 2\\Epson Scan 2.lnk",
+                    "ProcessName": "es2launcher.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\EPSON\\Epson Scan 2\\Epson Scan 2 Utility.lnk",
+                    "ProcessName": "es2utility.exe"
+                }    
+            ]
+        }  
+    ]
+}

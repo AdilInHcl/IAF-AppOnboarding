@@ -1,0 +1,20 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "ODBCDriver",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Snowflake",
+            "AppSource": "Evergreen",
+            "AppID": "Snowflake_ODBCDriver",
+            "AppFolderName": "Snowflake_ODBCDriver",
+            "AppDependency": "Yes",
+            "AppPath": 
+            [
+                {
+                  "ShortcutPath": "NA",
+                  "ProcessName": "NA"
+                }
+            ]
+        } 
+    ]
+}

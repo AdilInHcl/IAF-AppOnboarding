@@ -1,0 +1,21 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PRISMAProdHamburg",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Canon",
+      "AppSource": "Evergreen",
+      "AppID": "PRISMAProdHamburg",
+      "AppFolderName": "PrismaProduction",
+      "AppDependency": "Yes",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PrismaProduction\\PRISMAproduction.lnk",
+          "ProcessName": "javaw.exe"
+        }
+      ]
+    }
+  ]
+}

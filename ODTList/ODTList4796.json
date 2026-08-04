@@ -1,0 +1,19 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "StrategicPlannerx64",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Verint",
+            "AppSource": "Evergreen",
+            "AppID": "StrategicPlannerx64",
+            "AppFolderName": "StrategicPlannerx64",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Verint\\Strategic Planner\\Strategic Planner.lnk",
+                    "ProcessName":  "javaw.exe"
+                }     
+            ]
+        }   
+    ]
+}

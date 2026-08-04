@@ -1,0 +1,19 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "Workspace",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Citrix",
+            "AppSource": "Winget",
+            "AppID": "Citrix.Workspace",
+            "AppFolderName": "CitrixWorkspace",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Citrix Workspace\\Citrix Workspace.lnk",
+                    "ProcessName": "SelfService.exe"
+                }     
+            ]			
+        }   
+    ]
+}

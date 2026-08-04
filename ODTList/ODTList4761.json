@@ -1,0 +1,25 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SigningTools",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Microsoft",
+      "AppSource": "Evergreen",
+      "AppID": "MicrosoftSigningTools",
+      "AppFolderName": "MicrosoftSigningTools",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+        
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

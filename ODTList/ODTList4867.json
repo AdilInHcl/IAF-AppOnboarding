@@ -1,0 +1,19 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "MIDAS-UAT",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AzPAustralia",
+            "AppSource": "Evergreen",
+            "AppID": "MIDAS_UAT",
+            "AppFolderName": "MIDAS_UAT",
+            "AppDependency": "Yes",
+            "AppPath": [			
+                {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Midas\\SystemX - Shortcut - MIDASUAT.lnk",
+                "ProcessName": "SystemX.exe"
+                }     
+            ]           
+        }
+    ]
+}

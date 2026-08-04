@@ -1,0 +1,20 @@
+{
+	"Name": "Vivo_VozNegocio",
+	"Source": "https://vivo.com.br/para-empresas/produtos-e-servicos/servicos-essenciais/vivo-voz-negocio",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM4691-Vivo-VozNegocio/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.exe",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

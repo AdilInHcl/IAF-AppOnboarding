@@ -19,26 +19,20 @@
                     "ProcessName": "7zFM.exe"
                 }     
             ]            
-        },
+      },
 	    {
             "IntuneAppName": "AzureCLI",
             "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
             "AppPublisher": "Microsoft",
-            "AppSource": "Evergreen",
-            "AppID": "MicrosoftAzureCLI",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.AzureCLI",
             "AppFolderName": "AzureCLI",
-            "FilterOptions": [
-                {
-                    "Architecture": "x64",
-                    "Type": "msi"
-                }
-            ],
             "AppPath": [			
-				{
-                    "ShortcutPath": "NA",
-                    "ProcessName": "NA"
+				        {
+                    "ShortcutPath":  "NA",
+                    "ProcessName":  "NA"
                 }     
-            ]           
+            ]
         },
         {
             "IntuneAppName": "CreativeCloud",
@@ -143,32 +137,6 @@
             ]            
         },
         {
-            "IntuneAppName": "SQLServerMgmtStudio",
-            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
-            "AppPublisher": "Microsoft",
-            "AppSource": "Winget",
-            "AppID": "Microsoft.SQLServerManagementStudio.22",
-            "AppFolderName": "SQLServerMgmtStudio",
-            "AppPath": [			
-				{
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Analysis Services Deployment Wizard 20.lnk",
-                    "ProcessName": "Microsoft.AnalysisServices.Deployment.exe"
-                },
-				{
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\SQL Server Management Studio 20.lnk",
-                    "ProcessName": "Ssms.exe"
-                },
-				{
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Performance Tools\\Database Engine Tuning Advisor 20.lnk",
-                    "ProcessName": "DTASHELL.EXE"
-                },
-                {
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft SQL Server Tools 20\\Performance Tools\\SQL Server Profiler 20.lnk",
-                    "ProcessName": "PROFILER.EXE"
-                }
-            ]
-        },
-        {
             "IntuneAppName": "VisualStudioCode",
             "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
             "AppPublisher": "Microsoft",
@@ -238,31 +206,31 @@
             ]
         },
         {
-            "IntuneAppName": "Firefox",
-            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
-            "AppPublisher": "Mozilla",
-            "AppSource": "Evergreen",
-            "AppID": "MozillaFirefox",
-            "AppFolderName": "MozillaFirefox",
-			"FilterOptions": [
-                {
-                    "Type": "exe",
-                    "Architecture": "x64",
-                    "Channel": "Extended Support",
-                    "Language": "en-US"
+         "IntuneAppName": "Firefox",
+         "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+         "AppPublisher": "Mozilla",
+         "AppSource": "Evergreen",
+         "AppID": "MozillaFirefox",
+         "AppFolderName": "MozillaFirefox",
+			   "FilterOptions": [
+             {
+                 "Type": "exe",
+                 "Architecture": "x64",
+                 "Channel": "Extended Support Next",
+                 "Language": "en-US"
 
                 }
             ],
-			"AppPath": [			
-				{
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox Private Browsing.lnk",
-                    "ProcessName": "WindowsTime"
-                },
-				{
-                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox.lnk",
-                    "ProcessName": "WindowsTime2"
-                }     
-            ]
+			    "AppPath": [			
+			    	{
+                        "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox Private Browsing.lnk",
+                        "ProcessName": "WindowsTime"
+                    },
+			    	{
+                        "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mozilla Firefox\\Firefox.lnk",
+                        "ProcessName": "WindowsTime2"
+                    }     
+                ]
         },
         {
             "IntuneAppName": "Acrobat Reader DC",
@@ -344,16 +312,9 @@
             "IntuneAppName": "Teams",
             "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
             "AppPublisher": "Microsoft",
-            "AppSource": "Evergreen",
-            "AppID": "MicrosoftTeams",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.Teams",
             "AppFolderName": "MicrosoftTeams",
-            "FilterOptions": [
-                {                    
-                    "Release": "Enterprise",
-					"Architecture": "x64",
-					"Type": "msix"	
-                }
-            ],
             "AppPath": [
                 {
                     "ShortcutPath": "NA",
@@ -426,18 +387,48 @@
             ]
         },
         {
-            "IntuneAppName": "Windows Desktop Runtime 32bit",
+            "IntuneAppName": "Windows Desktop Runtime 64bit",
             "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
             "AppPublisher": "Microsoft",
             "AppSource": "Evergreen",
-            "AppID": "MSWDesktopRuntimex86",
-            "AppFolderName": "WindowsDesktopRuntimex86",
-            "AppPath": [			
-				{
-                    "ShortcutPath":  "NA",
-                    "ProcessName":  "NA"
-                }     
+            "AppID": "Microsoft.NET",
+            "AppFolderName": "WindowsDesktopRuntimex64",
+            "FilterOptions": [
+              {
+                "Installer": "windowsdesktop",
+                "Architecture": "x64",
+                "Channel": "8.0"            
+              }
+            ],
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
             ]
+    },
+    {
+        "IntuneAppName": "Windows Desktop Runtime 32bit",
+        "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+        "AppPublisher": "Microsoft",
+        "AppSource": "Evergreen",
+        "AppID": "Microsoft.NET",
+        "AppFolderName": "WindowsDesktopRuntimex86",
+        "FilterOptions": [
+          {
+            "Installer": "windowsdesktop",
+            "Architecture": "x86",
+            "Channel": "8.0"            
+          }
+        ],
+        "AppPath": 
+        [
+          {
+            "ShortcutPath": "NA",
+            "ProcessName": "NA"
+          }
+        ]
         },
         {
           "IntuneAppName": "VC++ Redist x64",
@@ -452,7 +443,2158 @@
               "ProcessName": "NA"
             }
           ]
-        }
+        },
+        {
+          "IntuneAppName": "Unity-AzPGRC-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPGRC_PROD_1",
+          "AppFolderName": "Unity_AzPGRC_PROD1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTUR-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTUR_PROD_1",
+          "AppFolderName": "Unity_AzPTUR_PROD1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTUR-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTUR_PROD_2",
+          "AppFolderName": "Unity_AzPTUR_PROD2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTHA-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTHA_PROD_2",
+          "AppFolderName": "Unity_AzPTHA_PROD2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },        
+        {
+          "IntuneAppName": "Unity-AzPIND-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPIND_PROD_2",
+          "AppFolderName": "Unity_AzPIND_PROD2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPGRC-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPGRC_PROD_2",
+          "AppFolderName": "Unity_AzPGRC_PROD2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPGRC-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPGRC_UAT_1",
+          "AppFolderName": "Unity_AzPGRC_UAT1",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTUR-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTUR_UAT_1",
+          "AppFolderName": "Unity_AzPTUR_UAT1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPJPN-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPJPN_PROD_1",
+          "AppFolderName": "Unity_AzPJPN_PROD1",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "SecureAccessEPA",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Citrix",
+          "AppSource": "Evergreen",
+          "AppID": "Citrix_SecureAccess_EPA",
+          "AppFolderName": "Citrix_SecureAccessEPA",            
+          "AppPath": [
+            {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "AdoptiumJDKJRE",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "EclipseTemurin",
+          "AppSource": "Winget",
+          "AppID": "EclipseAdoptium.Temurin.8.JRE",
+          "AppFolderName": "AdoptiumJDK_JRE",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\AdoptOpenJDK\\Java Control Panel.lnk",
+              "ProcessName": "itweb-settings.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "Beyond Compare",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Scooter Software",
+            "AppSource": "Winget",
+            "AppID": "ScooterSoftware.BeyondCompare.4",
+            "AppFolderName": "BeyondCompare",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Beyond Compare 4.lnk",
+                    "ProcessName": "BCompare.exe"
+                }     
+            ]           
+        },
+        {
+            "IntuneAppName": "RunthruInstruction",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "LinrockSoftware",
+            "AppSource": "Evergreen",
+            "AppID": "RunthruInstruction",
+            "AppFolderName": "RunthruInstruction",
+	          "AppDependency": "Yes",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Runthru Instruction\\Runthru Instruction.lnk",
+                "ProcessName": "Runthru.exe"
+              }
+            ]
+        },
+        {
+            "IntuneAppName": "PurviewInformationProtection",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.PurviewInformationProtection",
+            "AppFolderName": "MsPurviewInfoProtection",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Information Protection Viewer.lnk",
+                "ProcessName": "MSIP.Viewer.exe"
+              }
+            ]
+        },
+        {
+          "IntuneAppName": "InfinityDesktop",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "AllianzGlobalAssistance",
+          "AppSource": "Evergreen",
+          "AppID": "InfinityDesktop",
+          "AppFolderName": "InfinityDesktop",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Infinity Desktop\\Infinity Desktop.lnk",
+              "ProcessName": "Infinity.Desktop.exe"
+            }
+          ]
+        },      
+        {
+          "IntuneAppName": "PasswordManager",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "KeeperSecurity",
+          "AppSource": "Winget",
+          "AppID": "KeeperSecurity.KeeperDesktop",
+          "AppFolderName": "KeeperPasswordManager",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PolyStudio",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "HP",
+          "AppSource": "Winget",
+          "AppID": "Poly.PolyStudio",
+          "AppFolderName": "HP_PolyStudio",
+          "AppPath": [			
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Poly Studio\\Poly Studio.lnk",
+                "ProcessName": "Poly Studio.exe"
+            }     
+          ]           
+        },
+        {
+          "IntuneAppName":"Smart",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher":"HP",
+          "AppSource":"Evergreen",
+          "AppID":"HPSmart",
+          "AppFolderName":"HPSmart",            
+          "AppPath": [
+            {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "RescueCallingCard",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "LogMeIn",
+          "AppSource": "Evergreen",
+          "AppID": "LogMeInRescueCallingCard",
+          "AppFolderName": "LogMeInRescueCallingCard",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\LogMeIn Rescue Calling Card\\LogMeIn Rescue Calling Card.lnk",
+              "ProcessName": "CallingCard.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PaintDotNET",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "DotPDN",
+          "AppSource": "Evergreen",
+          "AppID": "PaintDotNET",
+          "AppFolderName": "PaintDotNet",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Paint.NET.lnk",
+              "ProcessName": "paintdotnet.exe"
+            }
+          ]
+        },
+        {            
+          "IntuneAppName": "RescueTechnicianConsole",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "LogMeIn",
+          "AppSource": "Evergreen",
+          "AppID": "LogMeInRescueTechConsole",
+          "AppFolderName": "LogMeInRescueTechConsole",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\LogMeIn Rescue\\LogMeIn Rescue Technician Console.lnk",
+              "ProcessName": "LMIRTechConsole.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PowerAutomatefordesktop",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.PowerAutomateDesktop",
+          "AppFolderName": "PowerAutomateDesktop",
+          "AppDependency": "Yes",
+          "AppPath": [
+            {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Power Automate\\Power Automate troubleshooter.lnk",
+            "ProcessName": "PAD.Troubleshooter.exe"
+            },   
+            {
+     	  "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Power Automate\\Power Automate.lnk",
+   	        "ProcessName": "PAD.Console.Host.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PCL6IMC2000C2500",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Ricoh",
+          "AppSource": "Evergreen",
+          "AppID": "RicohPCL6IMC2000C2500",
+          "AppFolderName": "Ricoh_PCL6IMC2000C2500",
+          "AppPath": [			
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ]           
+        },
+        {
+          "IntuneAppName": "MIDAS-UAT",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "AzPAustralia",
+          "AppSource": "Evergreen",
+          "AppID": "MIDAS_UAT",
+          "AppFolderName": "MIDAS_UAT",
+          "AppDependency": "Yes",
+          "AppPath": [			
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Midas\\SystemX - Shortcut - MIDASUAT.lnk",
+              "ProcessName": "SystemX.exe"
+            }     
+          ]           
+        },
+        {
+          "IntuneAppName": "Unity-AzPIN-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPIN_UAT_1",
+          "AppFolderName": "Unity_AzPIN_UAT1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTH-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTH_UAT_1",
+          "AppFolderName": "Unity_AzPTH_UAT1",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPJP-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPJP_UAT_1",
+          "AppFolderName": "Unity_AzPJP_UAT1",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPIN-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPIN_PROD_1",
+          "AppFolderName": "Unity_AzPIN_PROD1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTHA-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTHA_PROD_1",
+          "AppFolderName": "Unity_AzPTHA_PROD1",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPJPN-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPJPN_PROD_2",
+          "AppFolderName": "Unity_AzPJPN_PROD2",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPIN-UAT2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPIN_UAT_2",
+          "AppFolderName": "Unity_AzPIN_UAT2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTHA-UAT2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTHA_UAT_2",
+          "AppFolderName": "Unity_AzPTHA_UAT2",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPTUR-UAT2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPTUR_UAT_2",
+          "AppFolderName": "Unity_AzPTUR_UAT2",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "LogiOptionsPlus",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Logitech",
+          "AppSource": "Winget",
+          "AppID": "Logitech.OptionsPlus",
+          "AppFolderName": "LogiOptionsPlus",
+          "AppDependency": "Yes",
+          "AppPath": [			
+				    {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ]
+        },
+        {
+          "IntuneAppName": "PCL6IMC4510C5510C6010",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Ricoh",
+          "AppSource": "Evergreen",
+          "AppID": "RicohPCL6IMC4510C5510C6010",
+          "AppFolderName": "Ricoh_PCL6IMC4510C5510C6010",
+          "AppPath": [			
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ]           
+        },
+        {
+          "IntuneAppName": "SCEDesktop",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "StarStorage",
+          "AppSource": "Evergreen",
+          "AppID": "SCE_Desktop",
+          "AppFolderName": "SCEDesktop",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\SCE Desktop\\SCE Desktop.lnk",
+              "ProcessName": "StarCaptureEnterprise.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PJeOfficePro",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "CNJ",
+          "AppSource": "Evergreen",
+          "AppID": "PJeOfficePro",
+          "AppFolderName": "PJeOfficePro",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "TotalCommander",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "GhislerSoftwareGmbH",
+          "AppSource": "Winget",
+          "AppID": "Ghisler.TotalCommander",
+          "AppFolderName": "GhislerGmbH_TotalCommander",            
+          "AppPath": [
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Total Commander\\Total Commander 64 bit.lnk",
+                "ProcessName": "TOTALCMD64"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "TempoReal",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "NetCAOS",
+          "AppSource": "Evergreen",
+          "AppID": "NetCAOSTempoReal",
+          "AppFolderName": "NetCAOSTempoReal",      
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\NetCAOS Software\\Tempo Real\\Tempo Real.lnk",
+              "ProcessName": "TR2000.exe"
+            },
+            {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\NetCAOS Software\\Tempo Real\\Utilidades\\Calculadora de Horas.lnk",
+              "ProcessName": "tr2000calc.exe"
+           }
+          ] 
+        },
+        {
+          "IntuneAppName": "MondialOnLine",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "InfodromioSoftwareLab",
+          "AppSource": "Evergreen",
+          "AppID": "MondialOnLine",
+          "AppFolderName": "MondialOnLine",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Mondial On Line\\Mondial On LIne.lnk",
+              "ProcessName": "BOL.Enterprise.Client.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Collector",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Nexthink",
+          "AppSource": "Evergreen",
+          "AppID": "NexthinkCollector",
+          "AppFolderName": "NexthinkCollector",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "FormDesigner",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Verint",
+          "AppSource": "Evergreen",
+          "AppID": "VerintFormDesigner",
+          "AppFolderName": "Verint_FormDesigner",
+          "AppDependency": "Yes",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Verint_FormDesigner\\Form Designer.lnk",
+              "ProcessName": "Verint.EvaluationPackage.FormManagement.FormManagementUI.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Designer",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Alteryx",
+          "AppSource": "Evergreen",
+          "AppID": "AlteryxDesigner",
+          "AppFolderName": "AlteryxDesigner",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "StrategicPlanner",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Verint",
+            "AppSource": "Evergreen",
+            "AppID": "StrategicPlanner",
+            "AppFolderName": "StrategicPlanner",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Verint\\Strategic Planner\\Strategic Planner.lnk",
+                    "ProcessName":  "javaw.exe"
+                }     
+            ]
+        },
+        {
+            "IntuneAppName": "Business",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Chocolatey",
+            "AppSource": "Evergreen",
+            "AppID": "Chocolatey",
+            "AppFolderName": "Chocolatey",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Chocolatey GUI.lnk",
+                "ProcessName": "ChocolateyGui.exe"
+              }
+            ]
+        },   
+        {
+            "IntuneAppName": "ChocolateyBusiness",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AVCC",
+            "AppSource": "Evergreen",
+            "AppID": "ChocolateyAVCC",
+            "AppFolderName": "ChocolateyAVCC",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Chocolatey GUI.lnk",
+                "ProcessName": "ChocolateyGui.exe"
+              }
+            ]
+        },
+        {
+            "IntuneAppName": "ThinkCell",
+            "IntuneAppNamingConvention": "AppNameAppVersion",
+            "AppPublisher": "ThinkCell",
+            "AppSource": "Evergreen",
+            "AppID": "ThinkCell",
+            "AppFolderName": "ThinkCell",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
+            ]
+        },
+        {
+            "IntuneAppName": "Javax86",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Oracle",
+            "AppSource": "Evergreen",
+            "AppID": "OracleJavax86",
+            "AppFolderName": "OracleJavax86",
+            "AppPath": [
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Java\\Configure Java.lnk",
+                    "ProcessName": "javacpl.exe"
+                }
+            ]
+        },
+        {
+          "IntuneAppName": "QGIS",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "QGIS",
+          "AppSource": "Evergreen",
+          "AppID": "QGISSolothurn",
+          "AppFolderName": "QGIS",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\QGIS 3.44.9\\GRASS GIS 8.4.2.lnk",
+              "ProcessName": "grass84.bat"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\QGIS 3.44.9\\OSGeo4W Shell.lnk",
+              "ProcessName": "OSGeo4W.bat"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\QGIS 3.44.9\\QGIS Desktop 3.44.9.lnk",
+              "ProcessName": "qgis-ltr-bin.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\QGIS 3.44.9\\Qt Designer with QGIS 3.44.9 custom widgets.lnk",
+              "ProcessName": "qgis-ltr-designer.bat"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\QGIS 3.44.9\\SAGA GIS 9.11.1.lnk",
+              "ProcessName": "saga_gui.bat"
+            }                                
+          ]
+        },
+        {
+          "IntuneAppName": "Snagit",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "TechSmith",
+          "AppSource": "Evergreen",
+          "AppID": "Snagit",
+          "AppFolderName": "Snagit",
+          "AppPath": [			
+            {
+              "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TechSmith\\Snagit.lnk",
+              "ProcessName":  "SnagitCapture.exe"
+            }, 
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TechSmith\\Snagit Editor.lnk",
+              "ProcessName": "SnagitEditor.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PresentationsAllianzEdition",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "EfficientElements",
+          "AppSource": "Evergreen",
+          "AppID": "EfficientElementspresentationsAllianz",
+          "AppFolderName": "EfficientElementspresentationsAllianz",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Camtasia",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "TechSmith",
+          "AppSource": "Evergreen",
+          "AppID": "Camtasia",
+          "AppFolderName": "TechSmith_Camtasia",
+          "AppDependency": "Yes",
+          "AppPath": [			
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TechSmith\\Camtasia.lnk",
+                "ProcessName": "CamtasiaStudio.exe"
+            },  
+            {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TechSmith\\Camtasia Recorder.lnk",
+                "ProcessName": "CamtasiaRecorder.exe"
+            }    
+          ]           
+        },
+        {
+          "IntuneAppName": "OfficeTools",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Bloomberg",
+          "AppSource": "Evergreen",
+          "AppID": "BloombergOfficeTools",
+          "AppFolderName": "BloombergOfficeTools",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "AzModules",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Evergreen",
+          "AppID": "AzModules",
+          "AppFolderName": "AzModules",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPGRC-UAT2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPGRC_UAT_2",
+          "AppFolderName": "Unity_AzPGRC_UAT2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "SmartConsole",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "CheckPoint",
+            "AppSource": "Evergreen",
+            "AppID": "CheckPointSmartConsole",
+            "AppFolderName": "CheckPointSmartConsole",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartConsole R82.lnk",
+                    "ProcessName":  "SmartConsole"
+                },
+                {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartEndpoint R82.lnk",
+                    "ProcessName":  "EndpointManager.exe"
+                }       
+            ]
+        },
+        {
+          "IntuneAppName": "Unity-AzPJP-UAT2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPJP_UAT_2",
+          "AppFolderName": "Unity_AzPJP_UAT2",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "USCClient",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Corptax",
+            "AppSource": "Evergreen",
+            "AppID": "CorptaxUSCClient",
+            "AppFolderName": "CorptaxUSCClient",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]
+        },
+        {
+          "IntuneAppName": "printeruniversal2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Toshiba",
+          "AppSource": "Evergreen",
+          "AppID": "Toshibaprinteruniversal2",
+          "AppFolderName": "Toshiba_printeruniversal2",
+          "AppPath": [			
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ]           
+        },
+        {
+          "IntuneAppName": "RespondConfigurationManager-IR",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Aptean",
+          "AppSource": "Evergreen",
+          "AppID": "RespondConfigManager_IR",
+          "AppFolderName": "RespondConfigManager_IR",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "AmoditSignApp",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Astrafox",
+            "AppSource": "Evergreen",
+            "AppID": "AmoditSignApp",
+            "AppFolderName": "AmoditSignApp",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]
+        },
+        {
+            "IntuneAppName": "DockDriver",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Lenovo",
+            "AppSource": "Evergreen",
+            "AppID": "LenovoDockDriver",
+            "AppFolderName": "LenovoDockDriver",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]
+        },
+        {
+          "IntuneAppName": "XAuthorMigrationManager",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Conga",
+          "AppSource": "Evergreen",
+          "AppID": "XAuthorMigrationManager",
+          "AppFolderName": "XAuthorMigrationManager",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }       
+          ]
+        },
+        {
+          "IntuneAppName": "ContractExpressAuthor",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "ThomsonReuters",
+          "AppSource": "Evergreen",
+          "AppID": "ContractExpressAuthor",
+          "AppFolderName": "ContractExpressAuthor",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Legalia2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "CORPME",
+          "AppSource": "Evergreen",
+          "AppID": "Legalia2",
+          "AppFolderName": "Legalia2",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Legalia 2.lnk",
+              "ProcessName": "Legalia2.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "LUNA-AzPIND-PROD1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "LUNA_AzPIND_PROD_1",
+          "AppFolderName": "LUNA_AzPIND_PROD1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\LUNA_PROD_1\\LunaConfigurator 25.f PROD_1.lnk",
+              "ProcessName": "LunaConfigurator.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "LUNA-AzPIND-UAT1",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "LUNA_AzPIND_UAT_1",
+          "AppFolderName": "LUNA_AzPIND_UAT1",      
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\LUNA_UAT_1\\LunaConfigurator 25.f UAT_1.lnk",
+              "ProcessName": "LunaConfigurator.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "TASKalfaPrinterDriver",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Kyocera",
+          "AppSource": "Evergreen",
+          "AppID": "TASKalfaPrinterDriver",
+          "AppFolderName": "TASKalfaPrinterDriver",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "eTrustLocalServer",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "CTBC",
+          "AppSource": "Evergreen",
+          "AppID": "eTrustLocalServer",
+          "AppFolderName": "eTrustLocalServer",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\CTBC_eTrust_LocalServer\\CTBC_eTrust_LocalServer.lnk",
+              "ProcessName": "CTBC_eTrust_LocalServer.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "AnalyticsPlatform",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "KNIME",
+            "AppSource": "Winget",
+            "AppID": "KNIMEAG.KNIMEAnalyticsPlatform",
+            "AppFolderName": "KNIMEAnalyticsPlatform",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }
+            ]
+        },
+        {
+            "IntuneAppName": "DriverforFEIGreader",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Feig",
+            "AppSource": "Evergreen",
+            "AppID": "DriverforFEIGreader",
+            "AppFolderName": "DriverforFEIGreader",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
+            ]
+        },
+        {
+            "IntuneAppName": "XLReporting",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Anaplan",
+            "AppSource": "Evergreen",
+            "AppID": "AnaplanXLReporting",
+            "AppFolderName": "AnaplanXLReporting",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
+            ]
+        },
+        {
+            "IntuneAppName": "Compras",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "NovigoIT",
+            "AppSource": "Evergreen",
+            "AppID": "Compras",
+            "AppFolderName": "Compras",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+          "IntuneAppName": "UltraEdit-AZL",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "IDMComputerSolutions",
+          "AppSource": "Evergreen",
+          "AppID": "UltraEdit_AZL",
+          "AppFolderName": "UltraEdit_AZL",
+          "AppPath": [			
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\UltraEdit\\UltraEdit.lnk",
+              "ProcessName": "uedit64.exe"
+            }     
+          ]           
+        },
+        {
+            "IntuneAppName": "Convene",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Azeus",
+            "AppSource": "Evergreen",
+            "AppID": "Convene",
+            "AppFolderName": "Convene",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Convene\\Convene.lnk",
+                    "ProcessName": "Convene.exe"
+                }     
+            ]           
+        },
+        {
+          "IntuneAppName": "SafeNetAuthenticationClient",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Thales",
+          "AppSource": "Winget",
+          "AppID": "Thales.SafeNetAuthenticationClient",
+          "AppFolderName": "SafeNetAuthenticationClient",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\SafeNet\\SafeNet Authentication Client.lnk", 
+              "ProcessName": "SACTools.exe"
+            },
+          
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\SafeNet\\SafeNet Authentication Client Tools.lnk",
+              "ProcessName": "SACMonitor.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "UPDPCL6",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "HP",
+          "AppSource": "Evergreen",
+          "AppID": "HPUPDPCL6",
+          "AppFolderName": "HPUPDPCL6",
+          "AppPath": [			
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ]           
+        },
+        {
+            "IntuneAppName": "desktopID",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Certisign",
+            "AppSource": "Evergreen",
+            "AppID": "desktopID",
+            "AppFolderName": "desktopID",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Certisign\\desktopID\\desktopID.lnk",
+                    "ProcessName":  "desktopID.exe"
+                }     
+            ]
+        },
+        {
+            "IntuneAppName": "Mondial",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Infodromio",
+            "AppSource": "Evergreen",
+            "AppID": "InfodromioMondial",
+            "AppFolderName": "InfodromioMondial",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }       
+            ]
+        },
+        {
+            "IntuneAppName": "SmartConsole",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "CheckPoint",
+            "AppSource": "Evergreen",
+            "AppID": "CheckPointSmartConsole",
+            "AppFolderName": "CheckPointSmartConsole",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartConsole R82.lnk",
+                    "ProcessName":  "SmartConsole.exe"
+                },
+                {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Check Point SmartConsole R82\\SmartEndpoint R82.lnk",
+                    "ProcessName":  "EndpointManager.exe"
+                }       
+            ]
+        },
+        {
+          "IntuneAppName": "Enterprise",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "ARGUS",
+          "AppSource": "Evergreen",
+          "AppID": "ARGUSEnterprise",
+          "AppFolderName": "ARGUSEnterprise",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "EpsonScan2DS530",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Seiko",
+            "AppSource": "Evergreen",
+            "AppID": "SeikoEpsonScan2DS530",
+            "AppFolderName": "SeikoEpsonScan2DS530",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\EPSON\\Epson Scan 2\\Epson Scan 2.lnk",
+                    "ProcessName": "es2launcher.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\EPSON\\Epson Scan 2\\Epson Scan 2 Utility.lnk",
+                    "ProcessName": "es2utility.exe"
+                }    
+            ]
+        },
+        {
+            "IntuneAppName": "ES1WorkLifeAgent",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "EnterSoftone",
+            "AppSource": "Evergreen",
+            "AppID": "ES1WorkLifeAgent",
+            "AppFolderName": "ES1WorkLifeAgent",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "NA",
+                    "ProcessName":  "NA"
+                }     
+            ]
+        },
+        {
+            "IntuneAppName": "Bruno",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AnoopMD",
+            "AppSource": "Winget",
+            "AppID": "Bruno.Bruno",
+            "AppFolderName": "Bruno",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Bruno\\Bruno.lnk",
+                    "ProcessName": "Bruno.exe"
+                }     
+            ]           
+        },
+        {
+            "IntuneAppName": "OpenWebStart",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "karakunAG",
+            "AppSource": "Winget",
+            "AppID": "karakun.OpenWebStart",
+            "AppFolderName": "OpenWebStart",  
+            "AppDependency": "Yes", 
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\OpenWebStart\\OpenWebStart Settings.lnk",
+                    "ProcessName": "itw-settings.exe"
+                }                                                                    
+            ]           
+        },
+        {
+          "IntuneAppName": "mRemoteNG",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "NextGen",
+          "AppSource": "Evergreen",
+          "AppID": "mRemoteNG",
+          "AppFolderName": "mRemoteNG",      
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\mRemoteNG\\mRemoteNG.lnk",
+              "ProcessName": "mRemoteNG.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "PRISMAProdHamburg",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Canon",
+          "AppSource": "Evergreen",
+          "AppID": "PRISMAProdHamburg",
+          "AppFolderName": "PrismaProduction",
+          "AppDependency": "Yes",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PrismaProduction\\PRISMAproduction.lnk",
+              "ProcessName": "javaw.exe"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "IceViewer",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "BlackIce",
+          "AppSource": "Evergreen",
+          "AppID": "IceViewer",
+          "AppFolderName": "IceViewer",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\IceViewer Pro\\IceViewer Pro.lnk",
+              "ProcessName": "IceViewer.exe"
+            }         
+          ]
+        },
+        {
+          "IntuneAppName": "SignatureAddin",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "Allianz_Signature_Addin",
+          "AppFolderName": "Allianz_Signature_Addin",
+          "AppDependency": "Yes", 
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "WordVorlagenManager",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Allianz",
+            "AppSource": "Evergreen",
+            "AppID": "WordVorlagenManager",
+            "AppFolderName": "WordVorlagenManager",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        },
+        {
+          "IntuneAppName": "WordVorlagenManagerAdmin",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "WordVorlagenManagerAdmin",
+          "AppFolderName": "WordVorlagenManagerAdmin",  
+          "AppDependency": "Yes", 
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "Designer_AzP",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Alteryx",
+          "AppSource": "Evergreen",
+          "AppID": "AlteryxDesigner_AzP",
+          "AppFolderName": "AlteryxDesigner_AzP",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Alteryx Designer 2025.2.lnk",
+              "ProcessName": "AlteryxGui.exe"
+            },
+          
+            {"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Alteryx License Manager.lnk",
+              "ProcessName": "AlteryxLicenseManager.exe"
+            }, 
+            
+            {"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Alteryx 2025.2\\Allocate.lnk",
+              "ProcessName": "Allocate.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "WebPotpis",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "FINA",
+            "AppSource": "Evergreen",
+            "AppID": "FINA_WebPotpis",
+            "AppFolderName": "FINA_WebPotpis",
+            "AppPath": [			
+                {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+          "IntuneAppName": "NVDA",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "NVAccess",
+          "AppSource": "Winget",
+          "AppID": "NVAccess.NVDA",
+          "AppFolderName": "NVDA",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\NVDA\\NVDA.lnk",
+              "ProcessName": "nvda.exe"
+            }
+          ]
+        }, 
+        {
+            "IntuneAppName": "CLASLT",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AllianzPoland",
+            "AppSource": "Evergreen",
+            "AppID": "AllianzPoland_CLASLT",
+            "AppFolderName": "AllianzPoland_CLASLT",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }       
+            ]
+        },
+        {
+            "IntuneAppName": "AdoptiumJRE-x64",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "EclipseTemurin",
+            "AppSource": "Winget",
+            "AppID": "EclipseAdoptium.Temurin.11.JRE",
+            "AppFolderName": "Adoptium_JRE11_x64",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }       
+            ]
+        },
+        {
+            "IntuneAppName": "ALOHA",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "NOAA",
+            "AppSource": "Evergreen",
+            "AppID": "ALOHA",
+            "AppFolderName": "ALOHA",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\ALOHA\\ALOHA.lnk",
+                    "ProcessName": "ALOHA.EXE"
+                }     
+            ]           
+        }, 
+        {
+          "IntuneAppName": "PaperStreamIP",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "PFU",
+          "AppSource": "Evergreen",
+          "AppID": "PFUPaperStreamIP",
+          "AppFolderName": "PFUPaperStreamIP",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PaperStream ClickScan\\PaperStream ClickScan.lnk",
+              "ProcessName": "PFU.PaperStream.SimpleScan.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Error Recovery Guide.lnk",
+              "ProcessName": "FTErGuid.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Gamma Pattern Editor.lnk",
+              "ProcessName": "FTGPTEDT.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Scanning Profile Exporter (TWAIN).lnk",
+              "ProcessName": "pfexpor.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Scanning Profile Importer (TWAIN).lnk",
+              "ProcessName": "pfimport.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Software Operation Panel.lnk",
+              "ProcessName": "FjLaunch.exe"
+            }
 
+          ]
+        },
+        {
+          "IntuneAppName": "AbaClient",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "AbacusResearchAG",
+          "AppSource": "Winget",
+          "AppID": "Abacus.AbaClient",
+          "AppFolderName": "AbaClient",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\AbaClient\\AbaClient Manager.lnk", 
+              "ProcessName": "abaclientmanager.exe"
+            },
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\AbaClient\\AbaClient Settings.lnk",
+              "ProcessName": "abaclient.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "TortoiseSVN-SUI",
+            "IntuneAppNamingConvention": "AppNameAppVersion",
+            "AppPublisher": "TortoiseSVN",
+            "AppSource": "Evergreen",
+            "AppID": "TortoiseSVN_SUI",
+            "AppFolderName": "TortoiseSVN_SUI",
+            "AppPath": [			
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\Settings.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseIDiff.lnk",
+                    "ProcessName": "TortoiseIDiff.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseMerge.lnk",
+                    "ProcessName": "TortoiseMerge.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseSVN Project Monitor.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                },
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\TortoiseSVN\\TortoiseSVN Repository Browser.lnk",
+                    "ProcessName": "TortoiseProc.exe"
+                }
+            ]
+        },
+        {
+          "IntuneAppName": "MindManager",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "CorelCorporation",
+          "AppSource": "Evergreen",
+          "AppID": "MindManager",
+          "AppFolderName": "MindManager",
+          "AppDependency": "Yes",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "VozNegocio",
+            "IntuneAppNamingConvention": "AppPublisherAppNameAppVersion",
+            "AppPublisher": "Vivo",
+            "AppSource": "Evergreen",
+            "AppID": "Vivo_VozNegocio",
+            "AppFolderName": "Vivo_VozNegocio",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }
+            ]
+        },
+        {
+          "IntuneAppName": "SQLServerMgmtStudio",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.SQLServerManagementStudio.22",
+          "AppFolderName": "SQLServerMgmtStudio",
+          "AppPath": [			
+                  {
+                      "ShortcutPath": "NA",
+                      "ProcessName": "NA"
+                  }
+              ]
+        },
+        {
+            "IntuneAppName": "ZuluJDK",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Azul",
+            "AppSource": "Winget",
+            "AppID": "Azul.Zulu.26.JDK",
+            "AppFolderName": "Azul_Zulu_JDK",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        },
+        {
+            "IntuneAppName": "SpedContabil",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "ReceitaFederaldoBrasil",
+            "AppSource": "Winget",
+            "AppID": "ReceitaFederaldoBrasil.SpedContábil",
+            "AppFolderName": "SpedContabil",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\SpedContabil.lnk",
+                    "ProcessName": "SpedContabil.exe"
+                }     
+            ]           
+        },
+        {
+          "IntuneAppName": "EscrituracaoDigitalECF",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "ReceitaFederaldoBrasil",
+          "AppSource": "Winget",
+          "AppID": "ReceitaFederaldoBrasil.EscrituraçãoDigitalECF",
+          "AppFolderName": "EscrituracaoDigitalECF",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\SpedECF.lnk",
+              "ProcessName": "SpedEcf.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "EscrituracaoDigitalEFD",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "ReceitaFederaldoBrasil",
+            "AppSource": "Winget",
+            "AppID": "ReceitaFederaldoBrasil.EscrituraçãoDigitalEFD",
+            "AppFolderName": "EscrituracaoDigitalEFD",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\EFD-Contribuicoes.lnk",
+                    "ProcessName": "SpedContribuicoes.exe"
+                }
+            ]
+        },
+        {
+            "IntuneAppName": "SpedFiscalICMSIPI",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "ReceitaFederaldoBrasil",
+            "AppSource": "Winget",
+            "AppID": "ReceitaFederaldoBrasil.SpedFiscalICMSIPI",
+            "AppFolderName": "SpedFiscalICMSIPI",
+            "AppPath": 
+            [
+                {
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Programas SPED\\Programas SPED\\EFD ICMS IPI.lnk",
+                    "ProcessName": "SpedEFD.exe"
+                }
+            ]
+        },
+        {
+          "IntuneAppName": "AdoDotNetDriver",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Exasol",
+          "AppSource": "Evergreen",
+          "AppID": "ExasolAdoDotNetDriver",
+          "AppFolderName": "ExasolAdoDotNetDriver",      
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "SigningTools",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Evergreen",
+          "AppID": "MicrosoftSigningTools",
+          "AppFolderName": "MicrosoftSigningTools",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+
+          ]
+        },
+        {
+          "IntuneAppName": "WorkflowDesigner",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Unit4GroupHolding",
+          "AppSource": "Evergreen",
+          "AppID": "WorkflowDesigner",
+          "AppFolderName": "WorkflowDesigner",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Workflow Designer\\Workflow Designer.lnk",
+              "ProcessName": "Coda.Framework.Client.Windows.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "InspireDesigner",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Quadient",
+            "AppSource": "Evergreen",
+            "AppID": "InspireDesigner",
+            "AppFolderName": "InspireDesigner",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }                                                                 
+            ]           
+        },
+        {
+            "IntuneAppName": "StrategicPlannerx64",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Verint",
+            "AppSource": "Evergreen",
+            "AppID": "StrategicPlannerx64",
+            "AppFolderName": "StrategicPlannerx64",
+            "AppDependency": "Yes",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Verint\\Strategic Planner\\Strategic Planner.lnk",
+                    "ProcessName":  "javaw.exe"
+                }     
+            ]
+        },
+        {
+          "IntuneAppName": "ContentMgmtDocGen",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "OpenText",
+          "AppSource": "Evergreen",
+          "AppID": "OpenTextContentMgmtDocGen",
+          "AppFolderName": "OpenTextContentMgmtDocGen",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "TaskMining",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "UiPath",
+            "AppSource": "Evergreen",
+            "AppID": "UiPath_TaskMining",
+            "AppFolderName": "UiPath_TaskMining",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        },
+        {
+            "IntuneAppName": "VeridiumADClient",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "VeridiumID",
+            "AppSource": "Evergreen",
+            "AppID": "VeridiumADClient",
+            "AppFolderName": "VeridiumADClient",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+            "IntuneAppName": "ODBCDriver17forSQLServer-AzB",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "ODBCDriver17forSQLServer_AzB",
+            "AppFolderName": "ODBCDriver17forSQLServer_AzB",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+            "IntuneAppName": "BusinessOnlineTransaction",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Fubon",
+            "AppSource": "Evergreen",
+            "AppID": "FubonBusinessOnline",
+            "AppFolderName": "FubonBusinessOnline",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        },
+        {
+          "IntuneAppName": "PDFMAILER",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Gotomaxx",
+          "AppSource": "Evergreen",
+          "AppID": "GotomaxxPDFMAILER",
+          "AppFolderName": "GotomaxxPDFMAILER",
+          "AppPath": 
+          [
+	          {
+              	"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\gotomaxx PDFMAILER 10\\gotomaxx PDFMAILER.lnk",
+             	  "ProcessName": "PDFMailerApp.exe"
+	          }   
+          
+                ]
+        },
+        {
+            "IntuneAppName": "ProHanceMate",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "JaMocha",
+            "AppSource": "Evergreen",
+            "AppID": "ProHanceMate",
+            "AppFolderName": "ProHanceMate",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+          "IntuneAppName": "HyRAM",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "SandiaNationalLaboratories",
+          "AppSource": "Evergreen",
+          "AppID": "HyRAM",
+          "AppFolderName": "HyRAM",
+          "AppDependency": "Yes",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Sandia National Laboratories\\HyRAM\\HyRAM.lnk",
+              "ProcessName": "HyRAM.exe"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "SmartExporter",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "CaseWareGermanyGmbH",
+            "AppSource": "Evergreen",
+            "AppID": "SmartExporter",
+            "AppFolderName": "SmartExporter",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        },
+        {
+            "IntuneAppName": "IdiomDecisionManager",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "IdiomSoftware",
+            "AppSource": "Evergreen",
+            "AppID": "IdiomDecisionManager",
+            "AppFolderName": "IdiomDecisionManager",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }                                                                 
+            ]           
+        },
+        {
+          "IntuneAppName": "Studio",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "UiPath",
+          "AppSource": "Evergreen",
+          "AppID": "UiPathStudio",
+          "AppFolderName": "UiPathStudio",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          
+          ]
+        },
+        {
+            "IntuneAppName": "AFORIX",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "MINECO",
+            "AppSource": "Evergreen",
+            "AppID": "AFORIX",
+            "AppFolderName": "AFORIX",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        },
+        {
+          "IntuneAppName": "SVGPublishVisio",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "NikolayBelykh",
+          "AppSource": "Evergreen",
+          "AppID": "SVGPublishVisio",
+          "AppFolderName": "SVGPublishVisio",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "KFA",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "VVO",
+          "AppSource": "Evergreen",
+          "AppID": "VVO_KFA",
+          "AppFolderName": "VVO_KFA",
+          "AppDependency": "Yes",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "checksum",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AllianzPoland",
+            "AppSource": "Evergreen",
+            "AppID": "AllianzPoland_checksum",
+            "AppFolderName": "AllianzPoland_checksum",
+            "AppPath": [			
+				        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }       
+            ]
+        },
+        {
+          "IntuneAppName": "Git",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "GitDevelopmentCommunity",
+          "AppSource": "Winget",
+          "AppID": "git.git",
+          "AppFolderName": "Git_ADP",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "DotNetSDK10x86-PL",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Evergreen",
+          "AppID": "Microsoft.NET",
+          "AppFolderName": "DotNetSDK10x86_PL",
+          "FilterOptions": [
+                {
+                    "Type": "exe",
+                    "Architecture": "x86",
+                    "Installer": "sdk",
+                    "Channel": "LTS"
+                }
+            ],
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "AZ-AccountsModule",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft-Powershell",
+          "AppSource": "Evergreen",
+          "AppID": "PSAzAccounts",
+          "AppFolderName": "Az_AccountsModule",
+          "AppPath": 
+            [
+                {
+                  "ShortcutPath": "NA",
+                  "ProcessName": "NA"
+                }
+            ]
+        },
+        {
+          "IntuneAppName": "UniFLOWSmartClient",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "NTWare",
+          "AppSource": "Evergreen",
+          "AppID": "NTWareUniFLOWSmartClient",
+          "AppFolderName": "NTWareUniFLOWSmartClient",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\uniFLOW SmartClient\\uniFLOW SmartClient.lnk",
+              "ProcessName": "momsmartclnt"
+            }
+
+          ]
+        },
+        {
+          "IntuneAppName": "Articulate360",
+          "IntuneAppNamingConvention": "AppNameAppVersion",
+          "AppPublisher": "Articulate",
+          "AppSource": "Winget",
+          "AppID": "Articulate.Articulate360",
+          "AppFolderName": "Articulate360",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+            "IntuneAppName": "WindowsApp",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.WindowsApp",
+            "AppFolderName": "WindowsApp",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "NA",
+                    "ProcessName":  "NA"
+                }     
+            ]
+        },
+        
+        {
+            "IntuneAppName": "SigningTools-Global",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "MicrosoftSigningTools_Global",
+            "AppFolderName": "MicrosoftSigningTools_Global",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
+              
+            ]
+              },
+        {
+            "IntuneAppName": "cardPresso",
+            "IntuneAppNamingConvention": "AppNameAppVersion",
+            "AppPublisher": "cardPresso",
+            "AppSource": "Evergreen",
+            "AppID": "cardPresso",
+            "AppFolderName": "cardPresso",
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA",
+                "ProcessName": "NA"
+              }
+            ]
+          },
+        {
+            "IntuneAppName": "Edge-Beta",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "MicrosoftEdge",
+            "AppFolderName": "MSEdgeBeta",
+            "FilterOptions": [
+              {
+                "Architecture": "x64",
+                "Type": "msi",
+                "Channel": "beta",
+                "Release": "Enterprise"
+              }
+            ],
+            "AppPath": 
+            [
+              {
+                "ShortcutPath": "NA", 
+                "ProcessName": "NA"
+              }
+            ]
+          },
+        {
+          "IntuneAppName": "Freeplane",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Opensource",
+          "AppSource": "Evergreen",
+          "AppID": "Freeplane",
+          "AppFolderName": "Freeplane",
+          "AppPath": 
+          [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        },
+        {
+          "IntuneAppName": "EnterpriseDesktopApplication",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "DeepL",
+          "AppSource": "Winget",
+          "AppID": "DeepL.DeepL",
+          "AppFolderName": "DeepL",
+          "AppPath": [
+            {
+              "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\DeepL.lnk",
+              "ProcessName": "0install-win.exe"
+            }
+          ]
+        }
+          
     ]
 }

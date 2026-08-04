@@ -1,0 +1,21 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "MindManager",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "CorelCorporation",
+      "AppSource": "Evergreen",
+      "AppID": "MindManager",
+      "AppFolderName": "MindManager",
+      "AppDependency": "Yes",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

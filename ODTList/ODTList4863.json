@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "IdiomDecisionManager",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "IdiomSoftware",
+            "AppSource": "Evergreen",
+            "AppID": "IdiomDecisionManager",
+            "AppFolderName": "IdiomDecisionManager",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }                                                                 
+            ]           
+        }  
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "Connect",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "OpenVPN",
+            "AppSource": "Winget",
+            "AppID": "OpenVPNTechnologies.OpenVPNConnect",
+            "AppFolderName": "OpenVPNConnect",
+            "AppPath": [            
+                        {
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                } 
+            ]
+        }  
+    ]
+}

@@ -1,0 +1,45 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PaperStreamIP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "PFU",
+      "AppSource": "Evergreen",
+      "AppID": "PFUPaperStreamIP",
+      "AppFolderName": "PFUPaperStreamIP",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PaperStream ClickScan\\PaperStream ClickScan.lnk",
+          "ProcessName": "PFU.PaperStream.SimpleScan.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Error Recovery Guide.lnk",
+          "ProcessName": "FTErGuid.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Gamma Pattern Editor.lnk",
+          "ProcessName": "FTGPTEDT.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Scanning Profile Exporter (TWAIN).lnk",
+          "ProcessName": "pfexpor.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Scanning Profile Importer (TWAIN).lnk",
+          "ProcessName": "pfimport.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\fi Series\\Software Operation Panel.lnk",
+          "ProcessName": "FjLaunch.exe"
+        }
+
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

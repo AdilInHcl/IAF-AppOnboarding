@@ -1,4 +1,4 @@
-﻿<#
+<#
 
 .SYNOPSIS
 PSAppDeployToolkit - This script performs the installation or uninstallation of an application(s).
@@ -111,7 +111,7 @@ $adtSession = @{
     APPID_Short = ""
 	InstallerName = '###SETUPFILENAME###'
     AppID = '###APPID###'
-    FamilyID = '3545'
+    FamilyID = 'FAM3545'
     Platform = 'AMC and AVC'
 
     # Install Titles (Only set here to override defaults set by the toolkit).
@@ -122,7 +122,7 @@ $adtSession = @{
     DeployAppScriptFriendlyName = $MyInvocation.MyCommand.Name
     DeployAppScriptParameters = $PSBoundParameters
     DeployAppScriptVersion = '4.1.5'
-    DeployAppScriptDate = '2026-2-11'     # Do not modify the DATE here, it should be 2026-2-11
+    DeployAppScriptDate = '2026-02-11'
 }
 
 function Install-ADTDeployment
@@ -146,6 +146,7 @@ function Install-ADTDeployment
         $Defertime = 900
         $DeferCount = 1
     }
+ 
     $saiwParams = @{
         AllowDefer = $true
         DeferTimes = $DeferCount
@@ -271,12 +272,12 @@ function Install-ADTDeployment
 	$version = Get-Appxpackage -Allusers -Name MSteams | Select-Object -ExpandProperty Version
     if(($version -lt $adtSession.AppVersion))
 	{
-    	if($null -eq $version){
-        Write-ADTLogEntry -Message "No version of teams installed in the device. Hence, proceeding with upgradation Micosoft Teams application."
+        if($null -eq $version){
+        Write-ADTLogEntry -Message "No version of teams installed in the device. Hence, proceeding with installation of Micosoft Teams application."
         }else{
     	Write-ADTLogEntry -Message "Installed Version ($version) is less than packaged version. Hence, proceeding with upgradation Micosoft Teams application."
-		}   
-                
+		}    	
+		
 		Stop-Process -Name "ms-teams" -Force -ErrorAction SilentlyContinue
 		
 		Set-NonRemovableAppsPolicy -Online -PackageFamilyName MSTeams_8wekyb3d8bbwe -NonRemovable 0 -ErrorAction SilentlyContinue
@@ -314,12 +315,9 @@ function Install-ADTDeployment
 			
 			##### User config ###########
 			
-			##### For all user related configuration in AMC & AVCC, config should be handled for Default profile also (If it's a Coreapp or It's for Device base Installation)
 			#Import-RegistryFileUser $adtSession.appName """$($adtSession.DirFiles)\HKCUTeams.reg"""
             Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\HKCUTeams.reg"" -CurrentUser" -WindowStyle "Hidden"
 		}
-		
-		Show-ADTInstallationPrompt -Message """Microsoft Teams"" application is updated. It can be access from Start Menu using ""Microsoft Teams"" icon." -ButtonRightText 'Ok' -Icon Information -Nowait -Timeout 30
 	}
     else{
 		Write-ADTLogEntry -Message "Installed Version ($version) is greater than or equal to the packaged version."
@@ -344,13 +342,36 @@ function Install-ADTDeployment
     }
 
     Write-ADTLogEntry -Message "Starting Microsoft Teams after installation."
-    $runteams = Start-ADTProcessAsUser -FilePath "powershell.exe" -ArgumentList "-executionpolicy bypass -file `"$($adtSession.DirFiles)\AutoLaunch_Teams.ps1`" -InstalledVersion $($adtSession.AppVersion)" -WindowStyle 'Hidden' -Passthru    
-    If ($runteams.ExitCode -eq "0"){
-      Write-ADTLogEntry -Message "Microsoft Teams is started successful"   
-    }else {
-      Write-ADTLogEntry -Message "Starting Microsoft Teams failed"     
+    
+    $LOU = Get-ADTLoggedOnUser
+    $CLOU = $LOU.username
+
+    $exePath = "$envSystemDrive\Users\$CLOU\AppData\Local\Microsoft\WindowsApps\MSTeams_8wekyb3d8bbwe\ms-teams.exe"
+    $startMenuApp = "Microsoft Teams"   # Visible name in Start Menu
+
+    # 1. Try launching EXE
+    if (Test-Path $exePath) {
+        try {
+            $process = Start-ADTProcessAsUser -FilePath $exePath -PassThru -ErrorAction Stop -NoWait
+            if ($process) {
+                Write-ADTLogEntry -Message "Application started using EXE"
+            }
+        } catch {
+            Write-ADTLogEntry -Message "EXE launch failed: $_"
+        }
+    } 
+    else {
+        Write-ADTLogEntry -Message "EXE not found"
+
+        # 2. Try launching from Start Menu
+        try {
+            Start-Process "shell:AppsFolder\$startMenuApp" -ErrorAction Stop
+            Write-ADTLogEntry -Message "Application started from Start Menu"  
+        } catch {
+            Write-ADTLogEntry -Message "Application launch failed: $_"
+        }
     }
-  
+
 }
 
 function Uninstall-ADTDeployment
@@ -366,22 +387,6 @@ function Uninstall-ADTDeployment
     $adtSession.InstallPhase = "Pre-$($adtSession.DeploymentType)"
 
     ## If there are processes to close, show Welcome Message with a 10 minutes countdown before automatically closing.
-    <#if($Nodefer){
-      $Defertime = 900
-      $DeferCount = 0  
-     
-    }else{
-        $Defertime = 900
-        $DeferCount = 1
-    }
- 
-    $saiwParams = @{
-        AllowDefer = $true
-        DeferTimes = $DeferCount
-        CheckDiskSpace = $true
-        PersistPrompt = $true
-        ForceCountdown = $Defertime
-    }#>
     if ($adtSession.AppProcessesToClose.Count -gt 0)
     {
         Show-ADTInstallationWelcome -CloseProcesses $adtSession.AppProcessesToClose -Silent

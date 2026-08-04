@@ -1,4 +1,4 @@
-<#
+﻿<#
 
 .SYNOPSIS
 PSAppDeployToolkit - This script performs the installation or uninstallation of an application(s).
@@ -291,11 +291,19 @@ function Install-ADTDeployment
 
     #Registry configs - Always consolidate all HKLM and HKCU registries into those files - to avoid mess by running multiple import actions
     Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\HKLM.reg""" -WindowStyle "Hidden"
-    #Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\HKCU.reg"" –CurrentUser –AllUsers –DefaultProfile" -WindowStyle "Hidden"
+    #Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\HKCU.reg"" â€“CurrentUser â€“AllUsers â€“DefaultProfile" -WindowStyle "Hidden"
 
     Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown' -Name 'bMIPExternalAuthAdmin' -Type 'DWord' -Value '0'
     Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Adobe\Adobe Acrobat\Trunk\FeatureLockDown' -Name 'bEnableDKEAdmin' -Type 'DWord' -Value '1'
-    
+    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown' -Name 'bDisableHarmonyInstallationFeature' -Type 'DWord' -Value '1'
+    #addin keys removal 
+
+    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Office\Outlook\Addins\AdobeAcroOutlook.SendAsLink' -Name 'LoadBehavior' -Type 'DWord' -Value '0'
+    Set-ADTRegistryKey -Key 'HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Office\Outlook\Addins\AdobeAcroOutlook.SendAsLink' -Name 'LoadBehavior' -Type 'DWord' -Value '0'
+    Invoke-ADTAllUsersRegistryAction -ScriptBlock {
+    Set-ADTRegistryKey -SID $_.SID -LiteralPath 'HKCU\Software\Microsoft\Office\Outlook\Addins\AdobeAcroOutlook.SendAsLink' -Name 'LoadBehavior' -Value '0' -Type 'DWord'
+    }
+
     Remove-ADTRegistryKey -Key "HKLM\Software\WOW6432Node\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown" -Name "bProtectedMode"
     Remove-ADTRegistryKey -Key "HKLM\Software\WOW6432Node\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown" -Name "bEnhancedSecurityInBrowser"
     Remove-ADTRegistryKey -Key "HKLM\Software\WOW6432Node\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown" -Name "bEnhancedSecurityStandalone"

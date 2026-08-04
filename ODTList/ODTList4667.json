@@ -1,0 +1,18 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "HarmonIE 365",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "HarmonIE",
+          "AppSource": "Evergreen",
+          "AppID": "HarmonIE",
+          "AppFolderName": "HarmonIE",
+          "AppPath": [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+          ]
+        }   
+    ]
+}

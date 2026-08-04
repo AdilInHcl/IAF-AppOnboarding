@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "GoLand",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "JetBrains",
+            "AppSource": "Winget",
+            "AppID": "JetBrains.GoLand",
+            "AppFolderName": "JetBrains_GoLand",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        }  
+    ]
+}

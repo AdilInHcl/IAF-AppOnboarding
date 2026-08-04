@@ -1,0 +1,21 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PDFMAILER",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Gotomaxx",
+      "AppSource": "Evergreen",
+      "AppID": "GotomaxxPDFMAILER",
+      "AppFolderName": "GotomaxxPDFMAILER",
+      "AppPath": 
+      [
+	{
+    	"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\gotomaxx PDFMAILER 10\\gotomaxx PDFMAILER.lnk",
+   	  "ProcessName": "PDFMailerApp.exe"
+	}   
+ 
+      ]
+    }
+  ]
+}

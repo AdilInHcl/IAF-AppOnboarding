@@ -125,6 +125,12 @@ $adtSession = @{
     DeployAppScriptDate = '2025-10-10'
 }
 
+    ##################################### Custom message ################################################
+    
+    Copy-Item -Path "$PSScriptRoot\Files\strings.psd1" -Destination "$PSScriptRoot\Strings\" -Force -ErrorAction SilentlyContinue
+    Copy-Item -Path "$PSScriptRoot\Files\config.psd1" -Destination "$PSScriptRoot\Config\" -Force -ErrorAction SilentlyContinue
+
+
 function Install-ADTDeployment
 {
     [CmdletBinding()]

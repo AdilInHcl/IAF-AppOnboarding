@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "IceViewer",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "BlackIce",
+      "AppSource": "Evergreen",
+      "AppID": "IceViewer",
+      "AppFolderName": "IceViewer",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\IceViewer Pro\\IceViewer Pro.lnk",
+          "ProcessName": "IceViewer.exe"
+        }         
+      ]
+    }
+  ]
+}

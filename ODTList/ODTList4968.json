@@ -1,0 +1,22 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "EarthPro",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Google",
+      "AppSource": "Winget",
+      "AppID": "Google.EarthPro",
+      "AppFolderName": "GoogleEarthPro",
+      "AppPath": 
+      [
+	{
+    	"ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Google Earth Pro.lnk",
+   	  "ProcessName": "googleearth.exe"
+	}   
+ 
+
+      ]
+    }
+  ]
+}

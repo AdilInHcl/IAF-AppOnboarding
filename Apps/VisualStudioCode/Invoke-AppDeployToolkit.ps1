@@ -168,7 +168,7 @@ function Install-ADTDeployment
     Uninstall-ADTApplication -Name "Microsoft Visual Studio Code" -ApplicationType 'MSI'
     Uninstall-ADTApplication -Name "Microsoft Visual Studio Code" -ApplicationType 'EXE' -ArgumentList "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES /LOG=""$((Get-ADTConfig).Toolkit.LogPath)\$($adtSession.InstallName)_EXE_Uninstall.log"""
 
-
+    Remove-ADTFolder -Path "$envSystemDrive\Program Files\Microsoft VS Code"
 
     ################################################################# Uninstallation of User installed Apps #######################################################################
     $LogU = Get-ADTLoggedOnUser
@@ -300,8 +300,11 @@ function Install-ADTDeployment
     #Copy files to user profile
     Copy-ADTFileToUserProfiles -Path "$($adtSession.DirFiles)\settings.json" -Destination "AppData\Roaming\Code\" -Recurse
 
+    Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\VSCode" -Name 'UpdateMode' -Value "none" -Type String
+    Set-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\VSCode" -Name 'ExtensionsAutoUpdate' -Value "on" -Type String
 
-    $ARPs = Get-ADTApplication -Name '*Visual Studio Code*' -ApplicationType 'EXE'    
+
+    $ARPs = Get-ADTApplication -Name '*Visual Studio Code*' -ApplicationType 'EXE'
 
     if (Compare-Version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq") {
         Branding-Key -Action "Create"
@@ -367,7 +370,8 @@ function Uninstall-ADTDeployment
     #<Remove Branding Registry>
     ##==========================
 
-    Remove-ADTFolder -Path "$envSystemDrive\Users\Default\AppData\Roaming\Code"    
+    Remove-ADTFolder -Path "$envSystemDrive\Users\Default\AppData\Roaming\Code" 
+    Remove-ADTRegistryKey -Key "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\VSCode"   
 
     $ARPs = Get-ADTApplication -Name 'Microsoft Visual Studio Code'
     if (Compare-Version $($adtSession.AppVersion) $ARPs.DisplayVersion "eq") {}

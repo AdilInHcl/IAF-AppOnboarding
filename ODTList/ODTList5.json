@@ -1,0 +1,21 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "KFA",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "VVO",
+      "AppSource": "Evergreen",
+      "AppID": "VVO_KFA",
+      "AppFolderName": "VVO_KFA",
+      "AppDependency": "Yes",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

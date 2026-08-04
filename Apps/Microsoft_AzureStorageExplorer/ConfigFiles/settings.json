@@ -1,0 +1,6 @@
+{
+  "dataExplorers.general.globalSort": true,
+  "services.storageAccounts.trailingAction": "viewAll",
+  "dataExplorers.general.loadAll": true,
+  "application.updates.autodownload": false
+}

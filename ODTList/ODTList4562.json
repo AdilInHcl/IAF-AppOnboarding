@@ -1,0 +1,19 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "OpenWebStart",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "karakunAG",
+            "AppSource": "Winget",
+            "AppID": "karakun.OpenWebStart",
+            "AppFolderName": "OpenWebStart",  
+          "AppDependency": "Yes", 
+            "AppPath": [			
+				{
+                    "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\OpenWebStart\\OpenWebStart Settings.lnk",
+                    "ProcessName": "itw-settings.exe"
+                }                                                                    
+            ]           
+        }  
+    ]
+}

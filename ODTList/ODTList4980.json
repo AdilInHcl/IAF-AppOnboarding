@@ -1,0 +1,25 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "MicroSIP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "MicroSIP",
+      "AppSource": "Evergreen",
+      "AppID": "MicroSIP",
+      "AppFolderName": "MicroSIP",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\MicroSIP\\MicroSIP.lnk",
+          "ProcessName": "microsip.exe"
+        }
+        
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

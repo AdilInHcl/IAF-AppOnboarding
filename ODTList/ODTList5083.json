@@ -1,0 +1,19 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "PDF-XChangeEditor",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "PDF-XChangeCoLtd.",
+            "AppSource": "Winget",
+            "AppID": "TrackerSoftware.PDF-XChangeEditor",
+            "AppFolderName": "PDFXChangeEditor",
+            "AppPath": 
+            [
+                {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Tracker Software\\PDF-XChange Editor\\PDF-XChange Editor.lnk",
+          "ProcessName": "PDFXEdit.exe"
+                }
+            ]
+        }
+    ]
+}

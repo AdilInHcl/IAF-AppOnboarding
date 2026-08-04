@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "PLSQLDeveloper14",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AllroundAuto",
+            "AppSource": "Evergreen",
+            "AppID": "PLSQLDeveloper14",
+            "AppFolderName": "PLSQLDeveloper14",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        }  
+    ]
+}

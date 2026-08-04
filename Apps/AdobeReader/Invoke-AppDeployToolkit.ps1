@@ -268,9 +268,15 @@ function Install-ADTDeployment
     #Install Registries fix MSI
 
     Start-ADTMsiProcess -Action 'Install' -FilePath "$($adtSession.DirFiles)\RegFix.msi" -ArgumentList '/QN'
+
+    #Temp fix for Start-ADTProcessAsUser if no users logged in.
+    try{
     Start-ADTProcessAsUser -FilePath "$envSystemRoot\SysWOW64\msiexec.exe" -ArgumentList " /fup ""{EBFF6094-E2A1-4EEE-AB98-C3D8FFB2BC2C}"" /qn"     
     Start-Sleep -seconds 30
-
+    }
+    catch {
+        Write-ADTLogEntry -Message "No user logged, skipping the repair of regfix.msi"
+    }
     
     
     #Start-ADTProcess -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -File ""$($adtSession.DirSupportFiles)\Import-Registry.ps1"" -RegFile ""$($adtSession.DirFiles)\HKLM.reg""" -WindowStyle "Hidden"
