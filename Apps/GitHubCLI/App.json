@@ -1,0 +1,106 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "NA",
+            "ProcessName": "NA"
+        }
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "gh is GitHub on the command line. It brings pull requests, issues, and other GitHub concepts to the terminal next to where you are already working with git and your code.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_GitHub_GitHubCLI_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM5644"
+        ],
+        "Owner": "extern.sheikh_anis@allianz.de",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\GitHub_GitHubCLI_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-GITHUBCLI",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "9a8e71ca-30dd-4a38-8dd5-a36593a8d40c",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-GITHUBCLI",
+            "Groupdescription": "QS group for GitHubCLI",
+            "GroupID": "7a5b9912-55ec-4fe7-a264-07c3cf0d43b1",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-GITHUBCLI",
+            "Groupdescription": "QS group for GitHubCLI",
+            "GroupID": "7a5b9912-55ec-4fe7-a264-07c3cf0d43b1",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+ 	]
+}

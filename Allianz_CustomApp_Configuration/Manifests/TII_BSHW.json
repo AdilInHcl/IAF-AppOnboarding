@@ -1,0 +1,20 @@
+{
+	"Name": "TII_BSHW",
+	"Source": "https://www.tii.org.tw/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM4986-TII-BSHW/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.exe*|*.msi*",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

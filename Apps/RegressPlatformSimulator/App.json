@@ -1,0 +1,106 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Regress Platform Simulator\\RegressScript.lnk",
+            "ProcessName": "RegressScript.exe"
+        }
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "The software is a local simulation application that replicates the behaviour of the Swiss insurance industry's recovery platform (SVV). It enables end-to-end testing of recovery and subrogation processes by simulating interactions such as offers, counter-offers, acceptances, and rejections, allowing comprehensive testing without requiring a connection to the SVV test environment.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Allianz_RegressPlatformSimulator_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM5498"
+        ],
+        "Owner": "sven.frankenberg@allianz.com;patrick.stucki@allianz-suisse.ch",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Allianz_RegressPlatformSimulator_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+		{
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-REGRESSPLATFORMSIMULATOR",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "3543f6e8-c22c-4550-8112-6594a52c90cb",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-REGRESSPLATFORMSIMULATOR",
+            "Groupdescription": "QS group for REGRESS PLATFORM SIMULATOR",
+            "GroupID": "97552d93-4f00-4362-926d-cfe2480231eb",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-REGRESSPLATFORMSIMULATOR",
+            "Groupdescription": "QS group for REGRESS PLATFORM SIMULATOR",
+            "GroupID": "97552d93-4f00-4362-926d-cfe2480231eb",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+	]
+}

@@ -1,0 +1,112 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "NA",
+            "ProcessName": "NA"
+        }
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "Snowflake is a cloud-based data platform used for data warehousing, data lakes, and data engineering.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Snowflake_SnowflakeODBCDriver64Bit_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM1663"
+        ],
+        "Owner": "stephane.jordens@allianz.be;sytamar.faybish@allianz.be;sanjay.sahu@allianz.be",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+
+    "DependencyAppList": [
+       {
+            "FamilyID": "FAM1947" 
+       }
+    ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Snowflake_SnowflakeODBCDriver64Bit_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+			"Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-SNOWFLAKEODBCDRIVER",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+			"GroupID": "147e8c95-b352-425b-96b8-b63f3ba2f03e",
+			"GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+		},
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-ALL-SNOWFLAKEODBCDRIVER",
+            "Groupdescription": "QS group for SNOWFLAKEODBCDRIVER",
+            "GroupID": "dc6b6484-127e-4e10-959f-7ec98b35b407",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-ALL-SNOWFLAKEODBCDRIVER",
+            "Groupdescription": "QS group for SNOWFLAKEODBCDRIVER",
+            "GroupID": "dc6b6484-127e-4e10-959f-7ec98b35b407",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "ALL AMC Devices",
+            "FilterMode": "include"
+        } 
+    ]
+}

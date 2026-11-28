@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "OAVOSL",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "Allianz_OAVOSL",
+          "AppFolderName": "OAVOSL",  
+          "AppDependency": "Yes"
+        }   
+    ]
+}

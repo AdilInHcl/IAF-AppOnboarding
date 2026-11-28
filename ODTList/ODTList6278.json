@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Freelens",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "FreelensAuthors",
+          "AppSource": "Winget",
+          "AppID": "Freelensapp.Freelens",
+          "AppFolderName": "Freelens"          
+        }   
+    ]
+}

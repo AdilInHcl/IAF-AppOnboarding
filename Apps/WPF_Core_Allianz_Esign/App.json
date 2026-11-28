@@ -1,0 +1,106 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\WPF_Core_Allianz_ESign\\WPF_Core_Allianz_ESign.lnk",
+            "ProcessName": "WPF_Core_Allianz_ESign.exe"
+        }
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "This program is used for sighing local for end of day files and sent to webservice.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Printec_WPF_Core_Allianz_Esign_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM6141"
+        ],
+        "Owner": "ivaylo.petrov@bank.allianz.bg",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Printec_WPF_Core_Allianz_Esign_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+			"Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-WPFCoreAllianzEsign",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+			"GroupID": "957531ae-25b5-4f64-a603-05ec3a2bdcbb",
+			"GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+		},
+        {
+            "Type": "IATGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-WPF_CORE_ALLIANZ_ESIGN",
+            "Groupdescription": "QS group for WPF_CORE_ALLIANZ_ESIGN",
+            "GroupID": "9813e270-69f7-4b9c-b5fc-d707dfd84e5a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-WPF_CORE_ALLIANZ_ESIGN",
+            "Groupdescription": "QS group for WPF_CORE_ALLIANZ_ESIGN",
+            "GroupID": "9813e270-69f7-4b9c-b5fc-d707dfd84e5a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "ALL AMC Devices",
+            "FilterMode": "include"
+        } 
+    ]
+}

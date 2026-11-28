@@ -1,0 +1,111 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+      "AppPath": [            
+                {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\ConfiguradorFnmt\\Configurador FNMT.lnk",
+                "ProcessName": "javaw.exe"
+                }
+                 ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "The National Mint and Stamp Factory (Fábrica Nacional de Moneda y Timbre in spanish) has developed this application to request the keys necessary to obtain a digital certificate. It can run on any browser and operating system.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_FNMTRCM_ConfiguradorFNMT_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM1133"
+        ],
+        "Owner": "ricardo.martins@allianz.pt;enric.pedregal@allianz.es;ignacio.gonzalez@allianz.es",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+        "DependencyAppList": [
+            {
+                "FamilyID": "FAM1241"
+            }
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\FNMTRCM_ConfiguradorFNMT_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-Configurador-FNMT",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "fa386f6e-35a8-451e-9ef5-ea3867e8ecc9",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-AAD-APPL-CONFIGURADOR_FNMT",
+            "Groupdescription": "QS group for Configurador FNMT",
+            "GroupID": "17d14220-07ef-4c17-80f7-b32b10342cad",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-AAD-APPL-CONFIGURADOR_FNMT",
+            "Groupdescription": "QS group for Configurador FNMT",
+            "GroupID": "17d14220-07ef-4c17-80f7-b32b10342cad",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+    ]
+}

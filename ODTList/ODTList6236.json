@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Sourcetree",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Atlassian",
+      "AppSource": "Winget",
+      "AppID": "Atlassian.Sourcetree",
+      "Commandline": "--architecture x64 --scope machine",
+      "InstallerType": "msi",
+      "AppFolderName": "Sourcetree" 
+    }
+  ]
+}
+      
+    
+  
+

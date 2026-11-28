@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "AZTPL-Jboss8",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "RedHat",
+            "AppSource": "Evergreen",
+            "AppID": "RedHat_AZTPL-Jboss8",
+            "AppFolderName": "RedHat_AZTPL-Jboss8",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }                                                                    
+            ]           
+        }  
+    ]
+}

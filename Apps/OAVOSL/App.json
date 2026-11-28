@@ -1,0 +1,120 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [			
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Allianz Applications Métiers\\OSL_VAC.lnk",
+            "ProcessName":  "P_Lanceur.exe" 
+        }     
+            ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "On line underwriting application",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Allianz_OAVOSL_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM2490"
+        ],
+        "Owner": "Jean-Paul.Trosselly@allianz.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+         "DependencyAppList": [            
+            {
+              "DisplayName": "Allianz Runtime Library OT14 2.9 FR R2",
+              "AppId": "f6d8ea4b-c7e3-49d5-9d72-e9730530a0d6"
+            },
+            {
+              "DisplayName": "Microsoft ODBCDriver18forSQLServer-FR 18.7.1.1",
+              "AppId": "c1f0c276-e81f-4557-a07d-8cb82ee9b3fa"
+            },
+            {
+              "DisplayName": "Microsoft ODBCDriver17forSQLServer-FR 17.11.1.1",
+              "AppId": "196dcefa-790d-4e24-91bb-67e5d3df3521"
+            }                        
+        ]        
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Allianz_OAVOSL_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+		{
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-OAV_OSL",
+            "Groupdescription": "Test Groups for IAF LE Smoke testing",
+            "GroupID": "ddd41f7c-7648-46ce-a501-e0a3247e7fca",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "AVC-QS-USER-APPL-WIN-OAVOSL",
+            "Groupdescription": "QS group for Allianz OAVOSL",
+            "GroupID": "3585c2f3-99d1-4b89-94d5-7a63b01ba891",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "AVC-QS-USER-APPL-WIN-OAVOSL",
+            "Groupdescription": "QS group for Allianz OAVOSL",
+            "GroupID": "3585c2f3-99d1-4b89-94d5-7a63b01ba891",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+	]
+}

@@ -1,0 +1,14 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Jabber-IND",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Cisco",
+          "AppSource": "Winget",
+          "AppID": "Cisco.Jabber",
+          "CommandLine": "--architecture x64 --scope machine --installer-type msi",
+          "InstallerType": "msi",
+          "AppFolderName": "Jabber-IND"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "ToadforOracle",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "QuestSoftware",
+      "AppSource": "Evergreen",
+      "AppID": "ToadforOracle",
+      "AppFolderName": "ToadforOracle"
+    }
+  ]
+}

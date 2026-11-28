@@ -1,0 +1,14 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "PrismaProduction-DE",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Canon",
+            "AppSource": "Evergreen",
+            "AppID": "PrismaProduction-DE",
+            "AppFolderName": "PrismaProduction-DE",
+            "AppDependency": "Yes"
+        }
+  ]
+}
+

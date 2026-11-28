@@ -1,0 +1,114 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "Rocket® Reflection Desktop* is a Windows-based terminal emulator that connects desktop and mobile users to IBM® mainframe, IBM i®, UNIX, Linux, OpenVMS, HP 3000, and HP NonStop systems. Secure, manageable, and easy to use, Rocket Reflection Desktop continually delivers new and better ways of doing business. - Simplify host application usage: - Modern user-interface elements, including ribbon, tabs, Microsoft Office integration, make host applications as easy to use as web and desktop apps. - Top end tooling puts a better UX for your host application in reach. - you can have zero-footprint, secure host",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_RocketSoftware_MicroFocusReflectionDesktopForX_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM895"
+        ],
+        "Owner": "Emanoil.Molner@ALLIANZ.DE",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "AppPath": [			
+				{
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Micro Focus Reflection\\Reflection FTP Client.lnk",
+                    "ProcessName":  "rftpc.exe"
+                },
+                {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Micro Focus Reflection\\Reflection Workspace.lnk",
+                    "ProcessName":  "Attachmate.Emulation.Frame.exe"
+                },
+                {
+                    "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Micro Focus Reflection\\Reflection X Manager.lnk",
+                    "ProcessName":  "rxmgr.exe"
+                }   
+    ],
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\RocketSoftware_MicroFocusReflectionDesktopForX_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+			"Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-Micro_Focus_Reflection_Desktop_for_X",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+			"GroupID": "ecdc0362-1b01-4d73-aabd-32c5eb5a5fc2",
+			"GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+		},
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-AAD-APPL-REFLECTION",
+            "Groupdescription": "QS group for Micro Focus Reflection Desktop For X",
+            "GroupID": "0d6e98f6-4f16-4a66-bad0-b1d02129b982",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-AAD-APPL-REFLECTION",
+            "Groupdescription": "QS group for Micro Focus Reflection Desktop For X",
+            "GroupID": "0d6e98f6-4f16-4a66-bad0-b1d02129b982",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "ALL AMC Devices",
+            "FilterMode": "include"
+        } 
+    ]
+}

@@ -1,0 +1,20 @@
+{
+	"Name": "CustomWebConnectSwift",
+	"Source": "https://www.gemalto.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM5474-Gemalto-CustomWebConnectSwift/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$"
+	},
+	"Install": {
+		"Setup": "*.msi",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

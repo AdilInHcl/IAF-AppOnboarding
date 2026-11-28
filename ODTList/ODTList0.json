@@ -1,0 +1,13 @@
+{
+    "Apps": [
+        {
+          "IntuneAppName": "AgendaGPS",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "ALZ_AgendaGPS",
+          "AppFolderName": "AgendaGPS",
+          "AppDependency": "Yes"
+        }
+    ]
+}

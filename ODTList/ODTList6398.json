@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "JitterbitStudio-DA",
+          "IntuneAppNamingConvention": "AppNameAppVersion",
+          "AppPublisher": "Jitterbit",
+          "AppSource": "Evergreen",
+          "AppID": "JitterbitStudio-DA",
+          "AppFolderName": "JitterbitStudio-DA"
+        } 
+    ]
+}

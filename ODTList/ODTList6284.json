@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PostgreSQL18",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "PostgreSQLGlobal",
+      "AppSource": "Winget",
+      "AppID": "PostgreSQL.PostgreSQL.18",
+      "InstallerType":"exe",
+      "AppFolderName": "PostgreSQL18"
+    }
+  ]
+}
+      
+    
+  
+

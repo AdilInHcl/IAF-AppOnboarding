@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "SaperionFoundationProd",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Hyland",
+            "AppSource": "Evergreen",
+            "AppID": "SaperionFoundationProd",
+            "AppFolderName": "SaperionFoundationProd"  
+        }   
+    ]
+}

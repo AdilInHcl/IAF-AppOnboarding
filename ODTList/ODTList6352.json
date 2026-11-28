@@ -1,0 +1,13 @@
+{
+  "Apps": [
+    {
+      "IntuneAppName": "VisualStudioCode_ADP",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "VisualStudioCode_ADP",
+            "AppFolderName": "VisualStudioCode_ADP",
+            "AppDependency": "Yes"
+    }
+  ]
+}

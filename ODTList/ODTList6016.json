@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "Accessdatabaseengine",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Evergreen",
+            "AppID": "MicrosoftAccessdatabaseengine",
+            "AppFolderName": "MicrosoftAccessdatabaseengine"  
+        }   
+    ]
+}

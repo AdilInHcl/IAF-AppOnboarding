@@ -1,0 +1,108 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [			
+        {
+            "ShortcutPath":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Namirial Sign\\Namirial Sign.lnk",
+            "ProcessName":  "Namirial Sign.exe"
+        }     
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "with Namirial Sign App you can sign a document with your signature device (remote or physical) in CadES, PadES, XadES, ASiC-S CAdES – ASICS Signature, ASiC-S XAdES –ASICS Signature or you can test the reliability of the signature(s) in the document.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_bit4id_NamirialSign_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM5816"
+        ],
+        "Owner": "giovanni.cassese@allianz.it;stefano.badiali@allianz.it",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+           
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\bit4id_NamirialSign_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+	    	"GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+	    	"GroupMode": "Include",
+	    	"Intent": "Available",
+	    	"Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-NAMIRIAL_SIGN",
+            "Groupdescription": "Test Groups for IAF LE Smoke testing",
+            "GroupID": "fad488eb-ee5f-4a5d-9ddb-44006b9dd063",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-NAMIRIALSIGN",
+            "Groupdescription": "QS group for Namirial Sign",
+            "GroupID": "43964f3f-959e-4df8-8ec3-f7a70df19adc",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-NAMIRIALSIGN",
+            "Groupdescription": "QS group for Namirial Sign",
+            "GroupID": "43964f3f-959e-4df8-8ec3-f7a70df19adc",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+        
+    ]
+}

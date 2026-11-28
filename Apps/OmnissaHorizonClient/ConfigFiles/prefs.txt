@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <RecentServer serverName="vdi.allianz.be" />
+  <RecentServer serverName="vdi.allianz.nl" />
+  <GlobalDefaultServer serverName="vdi.allianz.be;vdi.allianz.nl" />
+</Root>

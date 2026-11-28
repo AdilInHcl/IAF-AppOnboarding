@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "XmlNotepad",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "LovettSoftware",
+      "AppSource": "Winget",
+      "AppID": "Microsoft.XMLNotepad",
+      "CommandLine": "--installer-type Zip",
+      "AppFolderName": "XmlNotepad"
+      
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,14 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Snagit-AZAU",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "TechSmith",
+      "AppSource": "Evergreen",
+      "AppID": "Snagit-AZAU",
+      "AppFolderName": "Snagit-AZAU",
+      "AppDependency": "Yes"
+    }
+  ]
+}

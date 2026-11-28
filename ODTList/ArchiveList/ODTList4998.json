@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "SqlcmdTools",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.Sqlcmd",
+            "AppFolderName": "Microsoft_SqlcmdTools",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        }  
+    ]
+}

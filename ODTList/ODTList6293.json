@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "KDiff3",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "KDE",
+      "AppSource": "Winget",
+      "AppID": "KDE.KDiff3",
+      "CommandLine": "--scope machine",
+      "AppFolderName": "KDiff3"
+    }
+  ]
+}
+      
+    
+  
+

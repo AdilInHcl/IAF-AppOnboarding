@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SSHClient",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Bitvise",
+      "AppSource": "Winget",
+      "AppID": "Bitvise.SSH.Client",
+      "AppFolderName": "BitviseSSHClient",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "NA",
+          "ProcessName": "NA"
+        }
+      ]
+    }
+  ]
+}

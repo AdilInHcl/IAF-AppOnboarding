@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PodmanDesktop",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Podman",
+      "AppSource": "Winget",
+      "AppID": "RedHat.Podman-Desktop",
+      "Commandline": "--architecture x64 --scope machine",
+      "InstallerType": "exe",
+      "AppFolderName": "PodmanDesktop"
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Kate",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "KDE",
+      "AppSource": "Winget",
+      "AppID": "KDE.Kate",
+      "CommandLine": "--scope machine",
+      "InstallerType":"exe",
+      "AppFolderName": "Kate"
+    }
+  ]
+}
+      
+    
+  
+

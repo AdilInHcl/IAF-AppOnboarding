@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "PDFMAILER",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Gotomaxx",
+          "AppSource": "Evergreen",
+          "AppID": "GotomaxxPDFMAILER",
+          "AppFolderName": "PDFMAILER"
+        }   
+    ]
+}

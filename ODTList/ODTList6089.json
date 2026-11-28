@@ -1,0 +1,14 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Figma",
+          "IntuneAppNamingConvention": "AppNameAppVersion",
+          "AppPublisher": "Figma",
+          "AppSource": "Winget",
+          "AppID": "Figma.Figma",
+          "CommandLine": "--architecture x64 --scope machine --installer-type wix",
+          "InstallerType": "msi",
+          "AppFolderName": "Figma"
+        }   
+    ]
+}

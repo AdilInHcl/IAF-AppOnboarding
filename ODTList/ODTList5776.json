@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Anaconda3-MEX",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Anaconda",
+          "AppSource": "Winget",
+          "AppID": "Anaconda.Anaconda3",
+          "Commandline": "--architecture x64 --scope machine --installer-type nullsoft",
+          "AppFolderName": "Anaconda3-MEX"
+        }   
+    ]
+}

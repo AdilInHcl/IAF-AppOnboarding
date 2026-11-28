@@ -1,0 +1,8 @@
+[Setup]
+Lang=de
+Dir=C:\Program Files\Greenshot
+Group=Greenshot
+NoIcons=0
+SetupType=custom
+Components=disablesnippingtool,greenshot,plugins\externalcommand,plugins\office,plugins\win10,languages,languages\eses,languages\frfr,languages\itit
+Tasks=startup

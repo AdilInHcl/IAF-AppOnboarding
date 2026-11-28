@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "AppScanStandard",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "HCL",
+            "AppSource": "Evergreen",
+            "AppID": "HCLAppScanStandard",
+            "AppFolderName": "HCLAppScanStandard"  
+        }   
+    ]
+}

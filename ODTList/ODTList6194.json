@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "GitExtensions",
+      "IntuneAppNamingConvention": "AppNameAppVersion",
+      "AppPublisher": "GitExtensionsTeam",
+      "AppSource": "Winget",
+      "AppID": "GitExtensionsTeam.GitExtensions",
+      "InstallerType":"msi",
+      "AppFolderName": "GitExtensions",
+      "AppDependency": "Yes"
+    }
+  ]
+}
+      
+    
+  
+

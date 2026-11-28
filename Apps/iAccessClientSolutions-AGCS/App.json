@@ -1,0 +1,111 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [			
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }     
+          ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "ODBC Driver to access the IBMi Systems 1. The Business requirement is that many users have to produce daily/weekly and monthly reports by extracting data from the IBMi Systems (Genius and Wins). The current version of the ODBC driver which is in Production is seen as a security risk and therefore needs to be upgraded to the latest version ASAP. We cannot install the latest security updates on to the IBMi Systems because if we do nobody will be able to connect using the current ODBC driver – This is the link to the IBM page detailing the issue Security PTF Enhancements Can Prevent Connections from Older Versions of IBM i Access Client Solutions Windows Application Package Drivers. We have had to roll back the security updates on the IBMi until the driver is updated hence the urgency as we want to close the security risk ASAP.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_IBM_iAccessClientSolutions-AGCS_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM5422"
+        ],
+        "Owner": "sanjay.khanna@allianz.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+        "DependencyAppList": [
+            {
+                "FamilyID": "FAM644"
+            }
+        ]
+        },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\IBM_iAccessClientSolutions-AGCS_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+		{
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-IBMi-ODBC-Drivers",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "88c1d055-3b68-4f91-b04a-64e32b630559",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-IBMIODBCDRIVERS",
+            "Groupdescription": "QS group for IBMiODBCDrivers UAT",
+            "GroupID": "970dc21b-3108-4f62-aa43-61d40f5a1c16",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-IBMIODBCDRIVERS",
+            "Groupdescription": "QS group for IBMi ODBC Drivers UAT",
+            "GroupID": "970dc21b-3108-4f62-aa43-61d40f5a1c16",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+	]
+}

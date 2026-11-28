@@ -1,0 +1,30 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PostgreSQL",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "PostgreSQLGlobal",
+      "AppSource": "Winget",
+      "AppID": "PostgreSQL.PostgreSQL.15",
+      "AppFolderName": "PostgreSQL",
+      "AppDependency": "Yes",
+      "AppPath": 
+      [
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PostgreSQL 15\\Application Stack Builder.lnk",
+          "ProcessName": "stackbuilder.exe"
+        },
+        {
+          "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PostgreSQL 15\\pgAdmin 4.lnk",
+          "ProcessName": "pgAdmin4.exe"
+        }
+        
+      ]
+        }
+      ]
+       }
+      
+    
+  
+

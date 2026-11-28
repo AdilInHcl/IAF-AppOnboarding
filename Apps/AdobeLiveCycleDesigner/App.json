@@ -1,0 +1,111 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "NA",
+            "ProcessName": "NA"
+        }
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "Adobe LiveCycle Designer was a visual forms authoring tool by Adobe Systems, used to create interactive and dynamic electronic forms in PDF or HTML format. It enabled organizations — especially in business, government, and financial sectors — to automate form-driven processes such as applications, surveys, and documentation workflows. The forms could include interactive elements, calculations, and validation scripts (JavaScript/FormCalc), and supported integration with databases and server-based systems via PDF and XDP (XML Data Package) formats.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_SAP_AdobeLiveCycleDesigner_<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM5441"
+        ],
+        "Owner": "judit.tuller@allianz.com;sven.frankenberg@allianz.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+        "DependencyAppList": [
+    {
+        "FamilyID": "FAM3971"    
+    }
+    ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\SAP_AdobeLiveCycleDesigner_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-AdobeLiveCycleDesigner",
+            "Groupdescription": "Test Groups for IAF LE Smoke testing",
+            "GroupID": "3c4c0d24-38c5-4bd8-b43b-951825ca121a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-ADOBELIVECYCLE_DESIGNER",
+            "Groupdescription": "QS group for AdobeLiveCycleDesigner",
+            "GroupID": "a414056e-ead8-4957-b87d-0684147f352a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-ADOBELIVECYCLE_DESIGNER",
+            "Groupdescription": "QS group for AdobeLiveCycleDesigner",
+            "GroupID": "a414056e-ead8-4957-b87d-0684147f352a",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+ 	]
+}

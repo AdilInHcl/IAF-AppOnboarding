@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "OpenLens",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "OpenLensAuthors",
+          "AppSource": "Winget",
+          "AppID": "Muhammedkalkan.OpenLens",
+          "AppFolderName": "OpenLens"          
+        }   
+    ]
+}

@@ -1,0 +1,9 @@
+[Setup]
+ALLUSERS=1
+AcceptEULA=Yes
+Lang=english
+Dir=C:\Program Files\pgAdmin 4
+Group=pgAdmin 4
+NoIcons=0
+Tasks=
+

@@ -1,0 +1,22 @@
+{
+            "IntuneAppName": "wireshark_Test",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Wireshark",
+            "AppSource": "Evergreen",
+            "AppID": "wireshark",
+            "AppFolderName": "wireshark_Test",
+            "FilterOptions": [
+                    {
+                    "Type": "msi",
+                    "Architecture": "x64",
+                    "Release": "Stable",
+                    "Version": "4.6.9"
+                    }
+                ],
+            "AppPath": [
+                {
+                "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Wireshark.lnk",
+                "ProcessName": "Wireshark.exe"
+                }
+            ]
+        }

@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AzureKubelogin",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Microsoft",
+      "AppSource": "Winget",
+      "AppID": "Microsoft.Azure.Kubelogin",
+      "InstallerType": "zip",
+      "AppFolderName": "AzureKubelogin"
+    }
+  ]
+}
+      
+    
+  
+
+

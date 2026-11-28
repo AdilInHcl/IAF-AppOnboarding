@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <RecentServer serverName="gho-vms" serverGuid="d5e466b7-ee9b-4dd2-86c4-7854de09790b" workspaceOneHostname="" hasValidCert="true" />
+  <BrokerJumpList>
+    <BrokerJump BrokerName="gho-vms" BrokerArguments="horizon-client://gho-vms/" />
+  </BrokerJumpList>
+  <DataSharingSettings />
+  <AutoCheckForUpdate autoCheckForUpdate="false" />
+</Root>

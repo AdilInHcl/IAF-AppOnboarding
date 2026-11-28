@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PaperStreamCapture_Fi7600",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "PFU",
+      "AppSource": "Evergreen",
+      "AppID": "PaperStreamCapture_Fi7600",
+      "AppFolderName": "PaperStreamCapture_Fi7600"
+    }
+  ]
+}

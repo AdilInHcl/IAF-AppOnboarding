@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "BloombergTerminal",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Bloomberg",
+          "AppSource": "Winget",
+          "AppID": "Bloomberg.BloombergTerminal",
+          "AppFolderName": "BloombergTerminal"         
+        }   
+    ]
+}

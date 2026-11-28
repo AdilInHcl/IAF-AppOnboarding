@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "EclipseIDEforSAP",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "SAP",
+      "AppSource": "Evergreen",
+      "AppID": "EclipseIDEforSAP",
+      "AppFolderName": "EclipseIDEforSAP"
+    }
+  ]
+}

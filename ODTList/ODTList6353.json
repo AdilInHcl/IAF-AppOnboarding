@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "TaxCube-PL",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Deloitte",
+          "AppSource": "Evergreen",
+          "AppID": "DeloitteTaxCube",
+          "AppFolderName": "TaxCube-PL"
+    }
+  ]
+}
+      
+    
+  
+

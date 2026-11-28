@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+          "IntuneAppName": "FXApeosPort-VC7775T2PCL6",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "FujiXerox",
+          "AppSource": "Evergreen",
+          "AppID": "FXApeosPort-VC7775T2PCL6",
+          "AppFolderName": "FXApeosPort-VC7775T2PCL6"
+     }
+  ]
+}
+      
+    
+  
+

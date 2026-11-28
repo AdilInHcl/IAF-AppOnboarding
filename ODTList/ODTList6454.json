@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "StradivariAsservatenkammer",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "ICS",
+      "AppSource": "Evergreen",
+      "AppID": "StradivariAsservatenkammer",
+      "AppFolderName": "StradivariAsservatenkammer"
+    }
+  ]
+}

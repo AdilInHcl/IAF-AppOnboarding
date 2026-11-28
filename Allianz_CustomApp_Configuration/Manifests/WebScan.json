@@ -1,0 +1,20 @@
+{
+	"Name": "WebScan",
+	"Source": "https://webscan.software.informer.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM5415-FIS-WebScan/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$|\\.msix$"
+	},
+	"Install": {
+		"Setup": "*.msi",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

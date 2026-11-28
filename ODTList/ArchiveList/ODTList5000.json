@@ -1,0 +1,18 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "Terraform-docs",
+            "IntuneAppNamingConvention": "AppNameAppVersion",
+            "AppPublisher": "Terraform-docs",
+            "AppSource": "Winget",
+            "AppID": "Terraform-docs.Terraform-docs",
+            "AppFolderName": "Terraform-docs",   
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }                                                                    
+            ]           
+        }  
+    ]
+}

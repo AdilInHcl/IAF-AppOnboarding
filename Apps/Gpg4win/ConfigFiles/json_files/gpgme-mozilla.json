@@ -1,0 +1,9 @@
+{
+"name": "gpgmejson",
+"description": "Javascript-binding for gnupg",
+"path": "C:\\Program Files\\Gpg4win\\bin\\gpgme-json.exe",
+"type": "stdio",
+"allowed_extensions": [
+	"jid1-AQqSMBYb0a8ADg@jetpack"
+	]
+}

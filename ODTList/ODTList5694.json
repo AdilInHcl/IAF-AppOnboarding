@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "RancherDesktop",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "SUSE",
+          "AppSource": "Winget",
+          "AppID": "SUSE.RancherDesktop",
+          "AppFolderName": "RancherDesktop",
+          "AppDependency": "Yes"
+        }   
+    ]
+}

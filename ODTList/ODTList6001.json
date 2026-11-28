@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "RespondConfigurationManager-IR",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Aptean",
+            "AppSource": "Evergreen",
+            "AppID": "RespondConfigurationManager-IR",
+            "AppFolderName": "RespondConfigurationManager-IR"  
+        }   
+    ]
+}

@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "cURL",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "curl",
+      "AppSource": "Winget",
+      "AppID": "cURL.cURL",
+      "AppFolderName": "cURL"
+    }
+  ]
+}
+      
+    
+  
+

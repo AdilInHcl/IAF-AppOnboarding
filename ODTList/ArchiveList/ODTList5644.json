@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "GitHubCLI",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "GitHub",
+            "AppSource": "Winget",
+            "AppID": "GitHub.cli",
+            "AppFolderName": "GitHubCLI"
+        }   
+    ]
+}

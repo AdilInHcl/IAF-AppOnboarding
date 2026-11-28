@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "DockerCompose",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Docker",
+      "AppSource": "Winget",
+      "AppID": "Docker.DockerCompose",
+      "AppFolderName": "DockerCompose",
+      "InstallerType":"exe",
+      "AppDependency": "Yes"
+    }
+  ]
+}
+      
+    
+  
+

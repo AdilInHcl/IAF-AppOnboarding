@@ -1,0 +1,107 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": 
+        [
+            {
+              "ShortcutPath": "NA",
+              "ProcessName": "NA"
+            }
+        ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "Explore formula logic You can view the logical structure of any formula within a pop-up window and navigate easily to precedents and back. Compare spreadsheets You can easily compare workbooks, worksheets and blocks of cells. Arixcel Explorer will detect any inserted rows or columns and allow you to align worksheets automatically before proceeding with the comparison. Map formulas You can apply a temporary colour scheme to your worksheet to instantly reveal inconsistencies in formulas and identify hardcoded data and external references. Add utility shortcuts You can add a range of useful keyboard shortcuts to your Excel working environment, fully customisable to your style. Trace multi-cell dependents You can trace direct precedents or dependents of multiple cells all at the same time. Review calculation flow You can review how data flows in and out of a specific calculation area, or reveal which cells contain inputs, calculations and outputs.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_Arixcel_ArixcelExplorer_<Version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:Dev",
+            "AppID:<AppID>",
+            "FamilyID:FAM3691"
+        ],
+    "Owner": "mark.kacirek@allianz.com;robroy.robinz@allianz.com",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ]
+    },
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\Arixcel_ArixcelExplorer_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-ArixcelExplorer",
+            "Groupdescription": "Test Groups for IAF LE Smoke testing",
+            "GroupID": "0d161b3a-15d2-4b0e-b48e-9992d7b1d535",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-ARIXCELEXPLORER",
+            "Groupdescription": "QS group for Arixcel Explorer",
+            "GroupID": "d426a53d-2556-4b30-977c-9a1888a2efe1",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "AMC-QS-USER-APPL-WIN-ARIXCELEXPLORER",
+            "Groupdescription": "QS group for Arixcel Explorer",
+            "GroupID": "d426a53d-2556-4b30-977c-9a1888a2efe1",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+    ]
+}

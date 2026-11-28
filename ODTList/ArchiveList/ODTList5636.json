@@ -1,0 +1,14 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AutoHotkey",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "AutoHotkeyFoundation",
+      "AppSource": "Winget",
+      "Commandline": "--scope machine --installer-type exe",
+      "AppID": "AutoHotkey.AutoHotkey",
+      "AppFolderName": "AutoHotkey"
+    }
+  ]
+}

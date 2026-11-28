@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+          "IntuneAppName": "MPSSWinconnect",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "MsgSystems",
+          "AppSource": "Evergreen",
+          "AppID": "MPSSWinconnect",
+          "AppFolderName": "MPSSWinconnect"
+     }
+  ]
+}
+      
+    
+  
+

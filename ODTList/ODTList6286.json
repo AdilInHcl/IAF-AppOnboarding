@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "FFmpeg",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Gyan",
+      "AppSource": "Winget",
+      "AppID": "Gyan.FFmpeg",
+      "AppFolderName": "FFmpeg"
+    }
+  ]
+}
+      
+    
+  
+

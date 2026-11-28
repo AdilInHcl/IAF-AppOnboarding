@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "SSHClient",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Bitvise",
+          "AppSource": "Winget",
+          "AppID": "Bitvise.SSH.Client",
+          "Commandline": "--accept-source-agreements --accept-package-agreements",
+          "AppFolderName": "SSHClient"
+        }  
+    ]
+}

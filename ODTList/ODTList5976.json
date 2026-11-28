@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "SAFEQCloudClient",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "YSoft",
+      "AppSource": "Evergreen",
+      "AppID": "YSoft_SAFEQCloudClient",
+      "AppFolderName": "YSoft_SAFEQCloudClient"
+    }
+  ]
+}

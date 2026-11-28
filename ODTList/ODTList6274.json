@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "DotNetDesktopRuntime10_x64-Global",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Microsoft",
+      "AppSource": "Winget",
+      "AppID": "Microsoft.DotNet.DesktopRuntime.10",
+      "InstallerType":"exe",
+      "AppFolderName": "DotNetDesktopRuntime10_x64-Global"
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,44 @@
+{
+  "policies": {
+    "AppAutoUpdate": true,
+    "DisableAppUpdate": false,
+    "BackgroundUpdate": true,
+    "DontCheckDefaultBrowser": true,
+    "DisableTelemetry": true,
+    "DisablePocket": true,
+    "PasswordManagerEnabled": false,
+    "Proxy": {
+      "Mode": "system",
+      "Passthrough": "localhost, 127.0.0.1, 10., .de.awin, .allianz,.file.core.windows.net,.vault.azure.net,.blob.core.windows.net,.dfs.core.windows.net,.dev.azuresynapse.net,.sql.azuresynapse.net",
+      "Locked": true
+    },
+    "SanitizeOnShutdown": {
+      "Cache": true,
+      "Cookies": false,
+      "FormData": true,
+      "History": false,
+      "Sessions": true,
+      "Locked": true
+    },
+    "GenerativeAI": {
+      "Enabled": false,
+      "Chatbot": false,
+      "TabGroups": false,
+      "LinkPreviews": false,
+      "Locked": true
+    },
+    "TranslateEnabled": false,
+    "Preferences": {
+      "browser.ai.control.pdfjsAltText": {
+        "Value": "blocked",
+        "Status": "locked",
+        "Type": "string"
+      },
+      "pdfjs.enableAltText": {
+        "Value": false,
+        "Status": "locked",
+        "Type": "boolean"
+      }
+    }
+  }
+}

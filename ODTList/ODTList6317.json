@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "SessionManagerPlugin",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "AWS",
+          "AppSource": "Winget",
+          "AppID": "Amazon.SessionManagerPlugin",
+          "InstallerType":"exe",
+          "AppFolderName": "SessionManagerPlugin"          
+        }   
+    ]
+}

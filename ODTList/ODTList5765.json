@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "EBackOffice",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "AllianzIndonesia",
+      "AppSource": "Evergreen",
+      "AppID": "EBackOffice",
+      "AppFolderName": "EBackOffice"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "InfinityDesktop",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Allianz",
+          "AppSource": "Evergreen",
+          "AppID": "InfinityDesktop",
+          "AppFolderName": "InfinityDesktop"
+        } 
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "Apps": [
+        {
+            "IntuneAppName": "k6",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "GrafanaLabs",
+            "AppSource": "Winget",
+            "AppID": "GrafanaLabs.k6",
+            "AppFolderName": "GrafanaLabs_k6",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]			
+        }   
+    ]
+}

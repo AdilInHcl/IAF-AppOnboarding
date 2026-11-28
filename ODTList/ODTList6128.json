@@ -1,0 +1,13 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AIWEBLAUNCHER",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "AdministrationIntelligenceAG",
+      "AppSource": "Evergreen",
+      "AppID": "AIWEBLAUNCHER",
+      "AppFolderName": "AIWEBLAUNCHER"
+    }
+  ]
+}

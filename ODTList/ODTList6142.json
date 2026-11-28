@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "PDFComparisonTool",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "AllianzInternal",
+          "AppSource": "Evergreen",
+          "AppID": "AzI_PDFComparisonTool",
+          "AppFolderName": "PDFComparisonTool"
+        }  
+    ]
+}

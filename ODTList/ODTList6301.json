@@ -1,0 +1,14 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Powershell",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.PowerShell",
+          "CommandLine": "--Installer-type msix",
+          "InstallerType":"msix",
+          "AppFolderName": "Powershell"         
+        }   
+    ]
+}

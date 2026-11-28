@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "PSQLODBCx64",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "PostgreSQLGlobalDevelopmentGroup",
+          "AppSource": "Evergreen",
+          "AppID": "PSQLODBCx64",
+          "AppFolderName": "PSQLODBCx64"         
+        }   
+    ]
+}

@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "MongoDB",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "MongoDB",
+      "AppSource": "Winget",
+      "AppID": "MongoDB.Server",
+      "AppFolderName": "MongoDB",
+      "InstallerType":"msi"
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,11 @@
+{
+    "files.associations": {
+        "**/.posit/ai/providers.json": "jsonc",
+        "**/.posit/ai/auth/data.json": "jsonc",
+        "**/.posit/assistant/settings.json": "jsonc",
+        "renv.lock": "json",
+        "*.R": "r"
+    },
+    "update.autoUpdate": false,
+    "update.enableWindowsBackgroundUpdates": false
+}

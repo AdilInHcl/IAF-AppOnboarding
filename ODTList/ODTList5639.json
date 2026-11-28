@@ -1,0 +1,14 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Python313",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "PythonSoftware",
+      "AppSource": "Winget",
+      "AppID": "Python.Python.3.13",
+      "Commandline": "--architecture x64 --scope machine --installer-type burn",
+      "AppFolderName": "Python313"
+    }
+  ]
+}

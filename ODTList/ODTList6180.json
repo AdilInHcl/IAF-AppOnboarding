@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "SanasAI-AZS",
+          "IntuneAppNamingConvention": "AppNameAppVersion",
+          "AppPublisher": "SanasAI",
+          "AppSource": "Evergreen",
+          "AppID": "SanasAI_AZS",
+          "AppFolderName": "SanasAI-AZS"       
+        }   
+    ]
+}

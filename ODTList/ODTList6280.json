@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Yarn",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "YarnContributors",
+      "AppSource": "Winget",
+      "AppID": "Yarn.Yarn",
+      "AppFolderName": "Yarn"
+      
+    }
+  ]
+}
+      
+    
+  
+

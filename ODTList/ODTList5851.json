@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "AgentRansack",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Mythicsoft",
+            "AppSource": "Winget",
+            "AppID": "Mythicsoft.AgentRansack",
+            "AppFolderName": "AgentRansack"  
+        }   
+    ]
+}

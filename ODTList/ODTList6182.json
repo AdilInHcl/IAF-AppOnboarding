@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "OLEDBDriverforSQLServer-18",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Microsoft",
+          "AppSource": "Winget",
+          "AppID": "Microsoft.SQLServer.OLEDBDriver.18",
+          "InstallerType":"msi",
+          "AppFolderName": "OLEDBDriverforSQLServer-18"
+        }   
+    ]
+}

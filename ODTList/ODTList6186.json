@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PurviewInformationProtection",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Microsoft",
+      "AppSource": "Evergreen",
+      "AppID": "PurviewInformationProtection",
+      "AppFolderName": "PurviewInformationProtection"
+    }
+  ]
+}
+      
+    
+  
+

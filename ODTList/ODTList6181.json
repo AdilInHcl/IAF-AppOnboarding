@@ -1,0 +1,14 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "DraftableDesktop",
+          "IntuneAppNamingConvention": "AppNameAppVersion",
+          "AppPublisher": "Draftable",
+          "AppSource": "Winget",
+          "AppID": "Draftable.Draftable",
+          "Commandline": "--Architecture x64 --scope machine",
+          "InstallerType":"wix",
+          "AppFolderName": "DraftableDesktop"
+        }   
+    ]
+}

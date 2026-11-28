@@ -1,0 +1,20 @@
+{
+	"Name": "EngagePlatformPlayerCodecPack",
+	"Source": "https://nice-player-codec-pack.updatestar.com/",
+	"Get": {
+		"Uri": "https://github.developer.allianz.io/api/v3/repos/WorkplaceServices/IAF-Custom-FAM5407-Nice-EngagePlatformPlayerCodecPack/releases/latest",
+		"MatchVersion": "(\\d+(\\.\\d+){1,4}).*",
+		"MatchFileTypes": "\\.exe$|\\.msi$|\\.zip$|\\.msix$"
+	},
+	"Install": {
+		"Setup": "*.exe|*.msi|*.msix",
+		"Physical": {
+			"Arguments": "",
+			"PostInstall": []
+		},
+		"Virtual": {
+			"Arguments": "",
+			"PostInstall": []
+		}
+	}
+}

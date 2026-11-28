@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+       {
+            "IntuneAppName": "NodeJS",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Node.js",
+            "AppSource": "Winget",
+            "AppID": "OpenJS.NodeJS.24",
+            "InstallerType": "msi",
+            "AppFolderName": "NodeJS"
+        }  
+    ]
+}

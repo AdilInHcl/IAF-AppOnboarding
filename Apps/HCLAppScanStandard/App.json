@@ -1,0 +1,137 @@
+{
+    "PackageInformation": {
+        "SetupType": "EXE",
+        "SetupFile": "Invoke-AppDeployToolkit.exe",
+        "SourceFolder": "Source",
+        "OutputFolder": "Package",
+        "IconFile": "Icon.png",
+        "IconURL": ""
+    },
+    "AppPath": [
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\AppScan Standard.lnk",
+            "ProcessName": "AppScanGui.exe"
+        },
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\PowerTools\\Authentication Tester.lnk",
+            "ProcessName": "Authentication Tester.exe"
+        },
+        {
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\PowerTools\\Connection Test.lnk",
+            "ProcessName": "Connection Test.exe"
+        },
+        { 
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\PowerTools\\EncodeDecode.lnk",
+            "ProcessName": "EncodeDecode.exe"
+        },
+        {       
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\PowerTools\\Expression Test.lnk",
+            "ProcessName": "Expression Test.exe"
+        },
+        {    
+            "ShortcutPath": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\HCL AppScan Standard\\PowerTools\\HTTP Request Editor.lnk",
+            "ProcessName": "HTTP Request Editor.exe"
+        }    
+            
+        
+    ],
+    "Information": {
+        "DisplayName": "<replaced_by_pipeline>",
+        "AppVersion": "<replaced_by_pipeline>",
+        "Description": "This Application allows the Developers to Access the Appscan 360 Portal via it rendering more required features for configuring and finetuning vulnerabilities detection scans for the various Allianz Business Portals.",
+        "Publisher": "<replaced_by_pipeline>",
+        "Notes": [
+            "Package Name:<AppID>_HCL_AppScanStandard<version>_PKG_R1",
+            "Package Type:Win 32 PSADT",
+            "Deployment Engineer:Intune App Factory",
+            "Deployment Date:<Date>",
+            "Deployment Method:Optional",
+            "Release:R1",
+            "AMC/AVCC Status:DEV",
+            "AppID:<AppID>",
+			"FamilyID:FAM5910"
+        ],
+        "Owner": "Sanket.Patel@allianz.com.au;Syed.A.Ali@allianz.com.au",
+        "ScopeTagName":  [
+            "AMC",
+            "Service_AVC"
+        ],
+
+         "DependencyAppList": 
+         [
+       {
+            "FamilyID": "FAM5846"
+       }
+         ]
+    
+    },
+  
+    "Program": {
+        "InstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Install",
+        "UninstallCommand": "Invoke-AppDeployToolkit.exe -DeploymentType Uninstall",
+        "InstallExperience": "system",
+        "DeviceRestartBehavior": "suppress",
+        "AllowAvailableUninstall": "true"
+    },
+    "RequirementRule": {
+        "MinimumSupportedWindowsRelease": "W11_22H2",
+        "Architecture": "All"
+    },
+    "CustomRequirementRule": [
+    ],
+    "DetectionRule": [
+        {
+            "Type": "Registry",
+            "DetectionMethod": "VersionComparison",
+            "KeyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\AllianzPackages\\HCL_AppScanStandard_PKG",
+            "ValueName": "Version",
+            "Operator": "Equal",
+            "Value": "<replaced_by_pipeline>",
+            "Check32BitOn64System": "false"
+        }        
+    ],
+    "Assignment": [
+        {
+            "Type": "Group",
+            "GroupName": "WPS-QS-APPL-HCL-IAFTesting",
+            "Groupdescription": "Test Groups for IAF HCL pac testing",
+            "GroupID": "0f9c7422-f684-4e05-950d-0fd410caad73",
+            "GroupMode": "Include",
+            "Intent": "Available",
+            "Notification": "showAll"
+        },
+        {
+            "Type": "Group",
+            "GroupName": "WPS-LE-DEVICE-APPL-WIN-HCL_APPSCAN_STANDARD",
+            "Groupdescription": "Test Groups for IAF LE Smoke Testing",
+            "GroupID": "2b4ac0a9-9fbe-41d4-b5f3-3aaae9121a26",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "",
+            "FilterMode": ""
+        },
+        {
+            "Type": "IATGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-HCL_APPSCAN_STANDARD",
+            "Groupdescription": "QS group for HCLAPPSCANSTANDRD",
+            "GroupID": "4bb0a1b5-59fb-4ab7-9325-966c022f3148",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "AVC - All TEST Virtual PCs",
+            "FilterMode": "include"
+        },
+        {
+            "Type": "AOTGroup",
+            "GroupName": "WPS-QS-USER-APPL-WIN-HCL_APPSCAN_STANDARD",
+            "Groupdescription": "QS group for HCLAPPSCANSTANDRD",
+            "GroupID": "4bb0a1b5-59fb-4ab7-9325-966c022f3148",
+            "GroupMode": "Include",
+            "Intent": "Required",
+            "Notification": "showAll",
+            "FilterName": "All-AMC and AVC-Dedicated",
+            "FilterMode": "include"
+        }
+ 	]
+}

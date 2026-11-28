@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "Unity-AzPIND-PROD2",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Accenture",
+          "AppSource": "Evergreen",
+          "AppID": "Unity_AzPIND_PROD_2",
+          "AppFolderName": "Unity-AzPIND-PROD2"
+        } 
+    ]
+}

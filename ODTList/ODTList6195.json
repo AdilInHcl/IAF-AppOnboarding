@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "PrintMePrinter",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Adare",
+          "AppSource": "Evergreen",
+          "AppID": "PrintMePrinter",
+          "AppFolderName": "PrintMePrinter"
+        }   
+    ]
+}

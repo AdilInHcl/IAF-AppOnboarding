@@ -1,0 +1,32 @@
+{
+    "Apps": [        
+        {
+            "IntuneAppName": "AzureCLI",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Microsoft",
+            "AppSource": "Winget",
+            "AppID": "Microsoft.AzureCLI",
+            "AppFolderName": "AzureCLI",
+            "AppPath": [			
+				        {
+                    "ShortcutPath":  "NA",
+                    "ProcessName":  "NA"
+                }     
+            ]
+        },
+        {
+            "IntuneAppName": "uv",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "AstralSoftware",
+            "AppSource": "Winget",
+            "AppID": "astral-sh.uv",
+            "AppFolderName": "uv",
+            "AppPath": [			
+				{
+                    "ShortcutPath": "NA",
+                    "ProcessName": "NA"
+                }     
+            ]           
+        } 
+    ]
+}

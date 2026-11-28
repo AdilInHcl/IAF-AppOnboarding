@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "EscrituracaoDigitalEFD",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "ReceitaFederaldoBrasil",
+            "AppSource": "Winget",
+            "AppID": "ReceitaFederaldoBrasil.EscrituraçãoDigitalEFD",
+            "AppFolderName": "EscrituracaoDigitalEFD"
+        }   
+    ]
+}

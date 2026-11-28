@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Corretto17-JDK",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Amazon",
+      "AppSource": "Winget",
+      "AppID": "Amazon.Corretto.17.JDK",
+      "AppFolderName": "Corretto17-JDK"
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+            "IntuneAppName": "WPF_Core_Allianz_Esign",
+            "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+            "AppPublisher": "Printec",
+            "AppSource": "Evergreen",
+            "AppID": "WPF_Core_Allianz_Esign",
+            "AppFolderName": "WPF_Core_Allianz_Esign"
+        } 
+    ]
+}

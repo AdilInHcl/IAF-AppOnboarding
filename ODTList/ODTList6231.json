@@ -1,0 +1,15 @@
+{
+  "Apps": 
+  [
+    {
+          "IntuneAppName": "IntelliJIDEA-AZT",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "JetBrains",
+          "AppSource": "Winget",
+          "AppID": "JetBrains.IntelliJIDEA",
+          "InstallerType": "exe",
+          "AppFolderName": "IntelliJIDEA-AZT",
+          "AppDependency": "Yes"
+        }
+  ]
+}

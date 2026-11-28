@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-settings xmlns:con="http://eviware.com/soapui/config"><con:setting id="WsdlSettings@excluded-types">&lt;con:entry xmlns:con="http://eviware.com/soapui/config">schema@http://www.w3.org/2001/XMLSchema&lt;/con:entry></con:setting><con:setting id="WsdlSettings@name-with-binding">true</con:setting><con:setting id="HttpSettings@http_version">1.1</con:setting><con:setting id="HttpSettings@max_connections_per_host">500</con:setting><con:setting id="HttpSettings@max_total_connections">2000</con:setting><con:setting id="HttpSettings@response-compression">true</con:setting><con:setting id="HttpSettings@leave_mockengine">true</con:setting><con:setting id="UISettings@auto_save_projects_on_exit">true</con:setting><con:setting id="UISettings@show_descriptions">true</con:setting><con:setting id="UISettings@raw_request_message_size_show">10000</con:setting><con:setting id="UISettings@raw_response_message_size_show">10000</con:setting><con:setting id="UISettings@no_resize_request_editor">true</con:setting><con:setting id="WsdlSettings@xml-generation-always-include-optional-elements">true</con:setting><con:setting id="WsaSettings@useDefaultRelatesTo">true</con:setting><con:setting id="WsaSettings@useDefaultRelationshipType">true</con:setting><con:setting id="UISettings@show_startup_page">true</con:setting><con:setting id="WsdlSettings@cache-wsdls">true</con:setting><con:setting id="WsdlSettings@pretty-print-response-xml">true</con:setting><con:setting id="HttpSettings@include_request_in_time_taken">true</con:setting><con:setting id="HttpSettings@include_response_in_time_taken">true</con:setting><con:setting id="UISettings@auto_save_interval">0</con:setting><con:setting id="WsaSettings@soapActionOverridesWsaAction">true</con:setting><con:setting id="SoapUIProSettings@complete_error_logs">true</con:setting><con:setting id="Complete Error Logs">true</con:setting><con:setting id="WsaSettings@overrideExistingHeaders">true</con:setting><con:setting id="WsaSettings@enableForOptional">true</con:setting><con:setting id="VersionUpdateSettings@auto-check-version-update">false</con:setting><con:setting id="ProxySettings@autoProxy">true</con:setting><con:setting id="ProxySettings@enableProxy">true</con:setting><con:setting id="InternalBrowserSettings@internalBrowserHostnameVerification">true</con:setting><con:setting id="WSISettings@location">C:\Program Files\SmartBear\ReadyAPI-3.53.0/wsi-test-tools</con:setting><con:setting id="UISettings@maxThreads">1000</con:setting><con:setting id="UISettings@maxThreadQueue">10000</con:setting><con:setting id="UISettings@statisticResultsPath">C:\Users\HCL0169\.readyapi\loadui\results</con:setting><con:setting id="UISettings@statisticNumberOfAutosaves">5</con:setting><con:setting id="UISettings@showPriceDialog">true</con:setting><con:setting id="VirtTransactionLogPrefs@totalLimit">25</con:setting><con:setting id="DefaultTestCaseSettings@searchProperties">true</con:setting><con:setting id="DefaultTestCaseSettings@failTestCaseOnError">true</con:setting><con:setting id="DefaultTestCaseSettings@testCaseTimeout">0</con:setting><con:setting id="DefaultTestCaseSettings@maxResults">5</con:setting><con:setting id="UISettings@show_groovy_step_hint">true</con:setting><con:setting id="UISettingsRestRequestShowPayloadHint">true</con:setting><con:setting id="UISettingsRestRequestShowGetDataHint">true</con:setting><con:setting id="UISettingsShowEnvironmentsHint">true</con:setting><con:setting id="UISettings@show_step_assertions_hint">true</con:setting><con:setting id="UISettings@show-zephyr-integration-hint">true</con:setting><con:setting id="UISettings@show-git-integration-hint">true</con:setting><con:setting id="UISettings@show_launch_testrunner_hint">true</con:setting><con:setting id="UISettingsShowDataSourceHint">true</con:setting><con:setting id="UISettings@show_endpoint_explorer_hint">false</con:setting><con:setting id="UISettings@dashboardFirstShow">true</con:setting><con:setting id="UISettings@setRangeToLastWeek">true</con:setting><con:setting id="UISettings@show_intro_screen">true</con:setting><con:setting id="WsdlSettings@pretty-print-project-files">true</con:setting><con:setting id="UISettings@normalize_line-breaks">true</con:setting><con:setting id="SSLSettings@mockPort">443</con:setting><con:setting id="UISettings@show_trial_survey_link">true</con:setting><con:setting id="SecuritySettings@disable_project_load_save_scripts">true</con:setting><con:setting id="SoapUIProSettings@default_request_editor">Form</con:setting><con:setting id="SoapUIProSettings@default_response_editor">Outline</con:setting><con:setting id="SoapUIProSettings@outline_editor_limit">400000</con:setting><con:setting id="SoapUIProSettings@form_editor_limit">200000</con:setting><con:setting id="Script Library">C:\Program Files\SmartBear\ReadyAPI-3.53.0\bin\scripts</con:setting><con:setting id="UISettings@desktop-type">Tabbed</con:setting><con:setting id="CodeTemplates"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:entry key="grut" value="def groovyUtils = new com.eviware.soapui.support.GroovyUtils( context )\n|"/>
+  <con:entry key="xhre" value="def holder = groovyUtils.getXmlHolder( &quot;|#Response&quot; )\n"/>
+</xml-fragment>]]></con:setting><con:setting id="JdbcDriversSettings@drivers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:driver>
+    <con:name>MySql/com.mysql.jdbc.Driver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:mysql://<HOST:127.0.0.1>:<PORT:3306>/<DB>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>PostgreSQL/org.postgresql.Driver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:postgresql://<HOST:127.0.0.1>:<PORT:5432>/<DB:postgres>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>IBMDB2/COM.ibm.db2.jdbc.app.DB2Driver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:db2://<HOST:127.0.0.1>:<PORT:50000>/<DB>?user=<USER:db2admin>&password=<PASSWORD:db2admin>;]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>IBMDB2(type2)/com.ibm.db2.jcc.DB2Driver</con:name>
+    <con:connectionTemplateString>jdbc:db2://&lt;HOST:127.0.0.1>:&lt;PORT:50000>/&lt;DB>:user=&lt;USER:db2admin>;password=&lt;PASSWORD:db2admin>;</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>JDBC-ODBCBridge/sun.jdbc.odbc.JdbcOdbcDriver</con:name>
+    <con:connectionTemplateString>jdbc:odbc:&lt;DB>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>MSSQL(MicrosoftDriver)/com.microsoft.sqlserver.jdbc.SQLServerDriver</con:name>
+    <con:connectionTemplateString>jdbc:sqlserver://&lt;HOST:127.0.0.1>:&lt;PORT:1433>;databaseName=&lt;DB>;user=&lt;USER>;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>MSSQL(Weblogic)/weblogic.jdbc.mssqlserver4.Driver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:weblogic:mssqlserver4:<DB>@<HOST:127.0.0.1>:<PORT:1433>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>MSSQL(SprintaDriver)/com.inet.tds.TdsDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:inetdae:<HOST:127.0.0.1>:<PORT:1433>?database=<DB>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>MicrosoftSQLServer(JTurboDriver)/&lt;br/>com.ashna.jturbo.driver.Driver</con:name>
+    <con:connectionTemplateString>jdbc:JTurbo://&lt;HOST:127.0.0.1>:&lt;PORT:1433>/&lt;DB>/user=&lt;USER>/password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>OracleThin/oracle.jdbc.driver.OracleDriver</con:name>
+    <con:connectionTemplateString>jdbc:oracle:thin:&lt;USER>/&lt;PASSWORD>@&lt;HOST:127.0.0.1>:&lt;PORT:1521>:&lt;SID></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>Oracle(OranhoDriver)/com.inet.pool.PoolDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:inetpool:inetora:<HOST:127.0.0.1>?database=<DB>&user=<USER>&password=<PASSWORD>&sid=<SID>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>Sybase(jConnect5.2)/com.sybase.jdbc2.jdbc.SybDriver</con:name>
+    <con:connectionTemplateString>jdbc:sybase:Tds:&lt;HOST:127.0.0.1>:&lt;PORT:5000>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>PointBaseEmbeddedServer/com.pointbase.jdbc.jdbcUniversalDriver</con:name>
+    <con:connectionTemplateString>jdbc:pointbase://embedded:&lt;PORT:9092>/&lt;DB>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>Cloudscape/COM.cloudscape.core.JDBCDriver</con:name>
+    <con:connectionTemplateString>jdbc:cloudscape:&lt;DB>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>CloudscapeRMI/RmiJdbc.RJDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:rmi://<HOST:127.0.0.1>:<PORT:1099>/jdbc:cloudscape:<DB>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>Firebird(JCA-JDBCDriver)/org.firebirdsql.jdbc.FBDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:firebirdsql://<HOST:127.0.0.1>:<PORT:3050>/<DB>?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>IDSServer/ids.sql.IDSDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:ids://<HOST:127.0.0.1>:<PORT:12>/conn?dsn='<ODBC_DSN_NAME>'?user=<USER>&password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>InformixDynamicServer/com.informix.jdbc.IfxDriver</con:name>
+    <con:connectionTemplateString><![CDATA[jdbc:informix-sqli://<HOST:127.0.0.1>:<PORT:1526>/<DB>:INFORMIXSERVER=<SERVER_NAME>;user=<USER>;password=<PASSWORD>]]]]>><![CDATA[</con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>InstantDB/org.enhydra.instantdb.jdbc.idbDriver</con:name>
+    <con:connectionTemplateString>jdbc:idb:&lt;DB>>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>Interbase(InterClientDriver)/interbase.interclient.Driver</con:name>
+    <con:connectionTemplateString>jdbc:interbase://&lt;HOST:127.0.0.1>/&lt;DB>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+  <con:driver>
+    <con:name>HypersonicSQL/org.hsql.jdbcDriver</con:name>
+    <con:connectionTemplateString>jdbc:HypersonicSQL:&lt;DB>?user=&lt;USER>&amp;password=&lt;PASSWORD></con:connectionTemplateString>
+  </con:driver>
+</xml-fragment>]]></con:setting><con:setting id="UISettings@show_editor_on_insert">false</con:setting><con:setting id="DefaultTestCaseSettings@discardPassResultsWithinLoop">true</con:setting><con:setting id="VcsSettings@updateProjectOnLoad">true</con:setting><con:setting id="VcsSettings@askForUpdateOnLoad">true</con:setting><con:setting id="VersionUpdateSettings@h2-migration-performed">true</con:setting><con:setting id="VcsSettings@credentials">&lt;xml-fragment/></con:setting><con:setting id="UISettings@show_soapui_starter_page_on_launch">true</con:setting><con:setting id="NextAU">1774961046417</con:setting><con:setting id="globalSensitiveInformationPopulated">true</con:setting><con:setting id="HttpSettings@user-agent"/><con:setting id="HttpSettings@request-compression">None</con:setting><con:setting id="HttpSettings@disable_response_decompression">false</con:setting><con:setting id="HttpSettings@close-connections">false</con:setting><con:setting id="HttpSettings@chunking_threshold"/><con:setting id="HttpSettings@authenticate-preemptively">false</con:setting><con:setting id="HttpSettings@expect-continue">false</con:setting><con:setting id="HttpSettings@encoded_urls">false</con:setting><con:setting id="HttpSettings@forward_slashes">false</con:setting><con:setting id="HttpSettings@bind_address"/><con:setting id="HttpSettings@socket_timeout"/><con:setting id="HttpSettings@max_response_size"/><con:setting id="HttpSettings@default_auth_profile">Inherit From Parent</con:setting><con:setting id="ProxySettings@host"/><con:setting id="ProxySettings@port"/><con:setting id="ProxySettings@username"/><con:setting id="ProxySettings@password"/><con:setting id="ProxySettings@excludes"/><con:setting id="ProxySettings@proxyType">HTTP</con:setting><con:setting id="SSLSettings@useWindowsKeystore">false</con:setting><con:setting id="SSLSettings@keyStore"/><con:setting id="SSLSettings@keyStorePassword"/><con:setting id="SSLSettings@enableMockSSL">false</con:setting><con:setting id="SSLSettings@mockKeyStore"/><con:setting id="SSLSettings@mockKeyStorePassword"/><con:setting id="SSLSettings@mockPassword"/><con:setting id="SSLSettings@mockTrustStore"/><con:setting id="SSLSettings@mockTrustStorePassword"/><con:setting id="SSLSettings@needClientAuthentication">false</con:setting><con:setting id="WsdlSettings@xml-generation-type-example-value">false</con:setting><con:setting id="WsdlSettings@xml-generation-type-comment-type">false</con:setting><con:setting id="WsdlSettings@attachment-parts">false</con:setting><con:setting id="WsdlSettings@allow-incorrect-contenttype">false</con:setting><con:setting id="CreateProjectDialogModel@useRelativePaths">false</con:setting><con:setting id="WsdlSettings@schema-directory"/><con:setting id="WsdlSettings@strict-schema-types">false</con:setting><con:setting id="WsdlSettings@compression-limit"/><con:setting id="WsdlSettings@trim-wsdl">false</con:setting><con:setting id="RestSettings@load-xsd-schema-types">true</con:setting><con:setting id="RestSettings@skip-xsd-schema">true</con:setting><con:setting id="RestSettings@trim-rest">false</con:setting><con:setting id="RestSettings@remove-d-element">false</con:setting><con:setting id="RestSettings@additional-media-types">&lt;xml-fragment/></con:setting><con:setting id="UISettings@theme">Light</con:setting><con:setting id="UISettings@close-projects">false</con:setting><con:setting id="UISettings@order-projects">false</con:setting><con:setting id="UISettings@order-services">false</con:setting><con:setting id="UISettings@order-rest-resources">false</con:setting><con:setting id="UISettings@order-requests">false</con:setting><con:setting id="UISettings@create_backup">false</con:setting><con:setting id="UISettings@backup_folder"/><con:setting id="UISettings@dont-disable-groovy-log">false</con:setting><con:setting id="UISettings@wrap_raw_messages">false</con:setting><con:setting id="UISettings@disable_analytics">false</con:setting><con:setting id="UISettings@dont_show_autoconfigure_datasource">false</con:setting><con:setting id="UISettings@autoconfigure_datasource">false</con:setting><con:setting id="WorkspaceUISettings@workspace_type">Single panel</con:setting><con:setting id="WorkspaceUISettings@hide_minimize_button">false</con:setting><con:setting id="WorkspaceUISettings@hide_undock_button">false</con:setting><con:setting id="WorkspaceUISettings@tab_size_policy">false</con:setting><con:setting id="UISettings@color_blind_mode">false</con:setting><con:setting id="UISettings@loglist_timestamp_format"/><con:setting id="SOAPUINGMODULE_MAIN_SPLIT_DIVIDER_LOCATION">251</con:setting><con:setting id="SOAPUINGMODULE_NAVIGATOR_MAIN_SPLITTER_LOCATION">-1</con:setting><con:setting id="SOAPUINGMODULE_NAVIGATOR_EXPANDABLE_SPLITTER_0_LOCATION">-1</con:setting><con:setting id="SOAPUINGMODULE_NAVIGATOR_TOP_PANEL_0_EXPANDED">false</con:setting><con:setting id="SOAPUINGMODULE_NAVIGATOR_BOTTOM_PANEL_0_EXPANDED">false</con:setting><con:setting id="UISettings@editor-font">Monospaced.plain 11</con:setting><con:setting id="UISettings@text-field-font">Segoe UI 12</con:setting><con:setting id="UISettings@start_with_request_tabs">false</con:setting><con:setting id="UISettings@auto_validate_request">false</con:setting><con:setting id="UISettings@abort_on_invalid_request">false</con:setting><con:setting id="UISettings@auto_validate_response">false</con:setting><con:setting id="UISettings@show_xml_line_numbers">false</con:setting><con:setting id="UISettings@show_groovy_line_numbers">true</con:setting><con:setting id="WSISettings@verbose">false</con:setting><con:setting id="WSISettings@profile_type">BasicSecurityProfile-1.0-TAD.xml</con:setting><con:setting id="WSISettings@correlation_type">endpoint</con:setting><con:setting id="WSISettings@messageEntry">false</con:setting><con:setting id="WSISettings@failureMessage">false</con:setting><con:setting id="WSISettings@assertionDescription">false</con:setting><con:setting id="WSISettings@showLog">false</con:setting><con:setting id="WSISettings@outputFolder"/><con:setting id="GlobalPropertySettings@enableOverride">false</con:setting><con:setting id="SecuritySettings@shadowProxyPassword"/><con:setting id="GlobalPropertySettings@security_scans_properties"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:property>
+    <con:name>~(?s).*(s|S)tack ?(t|T)race.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*STACK\s?TRACE.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*(s|S)tack:.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*(s|S)yntax (e|E)rror\s.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*((I|i)ncorrect|(I|i)nvalid) (s|S)yntax.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*Runtime (E|e)rror.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*Error in process &lt;\d+\.\d+\.\d+> with exit value:.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*at [a-zA-Z][\w\$]*(\.[a-zA-Z][\w\$]*)+\((Unknown Source|Native
+            Method|[a-zA-Z][\w\$]*\.([a-zA-Z]{3,5}):\d+)\)
+        .*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*&lt;\w+:frame\s*class=".*"\s*line=".*"\s*method=".*"\s*/>.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*[^\s]+\.rb:\d+:in `.+'.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*at [\w\$]+(\.[\w\$&lt;>\[\],]+|\.\.ctor)+(\((([\w\$&lt;>\`\[\]]+ [\w\$&lt;>]+, )*(([\w\$&lt;>\`\[\]]+
+            [\w\$&lt;>]+)))\)|\(\))
+        .*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*from [\w\$]+(\.[\w\$&lt;>]+)+:\d+:in `.+'.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*Warning: [\w]+\(\) .+ in .+ on line \d{1,6}.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*Traceback \(most recent call last\):.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*File ".+", line [0-9]{1,6}, in.*</con:name>
+    <con:value>[Stacktrace] Can give hackers information about which software or language you are using</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*(v|V)ersion:? \d\.\d{1,2}\.{1,3}-?.*</con:name>
+    <con:value>[Version x.y.z] Exposing version numbers gives
+            unnecessary hints on your systems vulnerabilities</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*(p|P)owered by:? ([a-zA-Z]+)( [a-zA-Z]+){0,3}( |/)\d\.\d{1,2}\.\d{1,3}.*</con:name>
+    <con:value>[Version x.y.z] Exposing version numbers gives
+            unnecessary hints on your systems vulnerabilities</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*((A|a)pache|vBulletin|MySQL|PostgreSQL|phpBB|Internet Information Services)( |/)\d{1,2}(\.\d{1,3})+
+        .*</con:name>
+    <con:value>[Version x.y.z] Exposing version numbers gives
+            unnecessary hints on your systems vulnerabilities</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*\w+/\d{1,2}(\.\d{1,3})+.*</con:name>
+    <con:value>[Version x.y.z] Exposing version numbers gives
+            unnecessary hints on your systems vulnerabilities</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*SQLSTATE: [A-Z0-9].*</con:name>
+    <con:value>[Database error messages] Internal database information can be misused by hackers</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*Invalid column name\s.*</con:name>
+    <con:value>[Database error messages] Internal database information can be misused by hackers</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*(e|E)rror was:\s.*</con:name>
+    <con:value>[Database error messages] Internal database information can be misused by hackers</con:value>
+  </con:property>
+  <con:property>
+    <con:name>~(?s).*
+            (ORA|EXP|IMP|KUP|UDE|UDI|DBV|LCD|QSM|OCI|RMAN|LFI|PLS|PLQ|AMD|CLSR|PROC|PROT|TNS|NNC|NLP|NNF|NMP|NCR|NZE|O2F|O2I|O2U|PCB|PCC|SQL|AUD|IMG|VID|DRG|LPX|LSX)-\d{5}\s
+        .*</con:name>
+    <con:value>[Database error messages] Internal database information can be misused by hackers</con:value>
+  </con:property>
+</xml-fragment>]]></con:setting><con:setting id="WebhookSettings@server-port">8001</con:setting><con:setting id="WebhookSettings@timeout">10</con:setting><con:setting id="UISettings@warnAboutOldStatisticsNames">true</con:setting><con:setting id="TestHistorySettings@historyDisabled">false</con:setting><con:setting id="TestHistorySettings@totalSizeLimit">2048</con:setting><con:setting id="TestHistorySettings@dashboardDbSizeLimit">6144</con:setting><con:setting id="DefaultTestCaseSettings@session">false</con:setting><con:setting id="DefaultTestCaseSettings@abortOnError">false</con:setting><con:setting id="DefaultTestCaseSettings@discardSuccessfulResults">false</con:setting><con:setting id="SoapUIProSettings@default_rest_request_editor">Request</con:setting><con:setting id="SoapUIProSettings@table_inspector_column_limit"/><con:setting id="Custom Java libraries"/><con:setting id="JRCodeTemplates"/><con:setting id="Enable Allure Reports">true</con:setting><con:setting id="Auto prepare">false</con:setting><con:setting id="GlobalPropertySettings@debug_context_filter">&lt;con:entry xmlns:con="http://eviware.com/soapui/config">com.eviware.&lt;/con:entry></con:setting><con:setting id="ZephyrSettings@jira_cloud_url">https://YOUR_COMPANY.atlassian.net</con:setting><con:setting id="ZephyrSettings@zephyr_base_url">https://prod-api.zephyr4jiracloud.com/connect</con:setting><con:setting id="ZephyrSettings@user_name"/><con:setting id="ZephyrSettings@password"/><con:setting id="ZephyrSettings@access_key"/><con:setting id="ZephyrSettings@secret_key"/><con:setting id="VcsSettings@git"/><con:setting id="VcsSettings@clearCommitMsgAfterPush">true</con:setting><con:setting id="InternalBrowserSettings@internalBrowserTrustSSC">false</con:setting><con:setting id="GlobalPropertySettings@properties">&lt;xml-fragment/></con:setting><con:setting id="UISettings@navigator-view-menu-item">true</con:setting><con:setting id="UISettings@properties-view-menu-item">true</con:setting><con:setting id="UISettings@navigator-test-properties-view-menu-item">false</con:setting><con:setting id="UISettings@toolbar-view-menu-item">true</con:setting><con:setting id="readyApiMainFrame@windowXpos">0</con:setting><con:setting id="readyApiMainFrame@windowYpos">0</con:setting><con:setting id="readyApiMainFrame@windowWidth">1280</con:setting><con:setting id="readyApiMainFrame@windowHeight">752</con:setting></con:soapui-settings>

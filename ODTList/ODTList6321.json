@@ -1,0 +1,13 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "DatabricksCLI-Global",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Databricks",
+          "AppSource": "Winget",
+          "AppID": "Databricks.DatabricksCLI",
+          "InstallerType":"zip",
+          "AppFolderName": "DatabricksCLI-Global"         
+        }   
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "Pandoc",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "JohnMacFarlane",
+      "AppSource": "Winget",
+      "AppID": "JohnMacFarlane.Pandoc",
+      "Commandline": "--architecture x64 --scope machine",
+      "InstallerType":"msi",
+      "AppFolderName": "Pandoc"
+      
+    }
+  ]
+}
+      
+    
+  
+

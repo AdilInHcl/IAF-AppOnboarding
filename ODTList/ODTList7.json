@@ -1,0 +1,21 @@
+{
+    "Apps": [        
+        {
+        "IntuneAppName": "Windows Desktop Runtime 32bit Winget CLI Test",
+        "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+        "AppPublisher": "Microsoft",
+        "AppSource": "Winget",
+        "AppID": "Microsoft.DotNet.DesktopRuntime.8",
+        "Commandline": "--Architecture x86",
+        "InstallerType":"exe",
+        "AppFolderName": "Windows Desktop Runtime 32bit",        
+        "AppPath": 
+        [
+          {
+            "ShortcutPath": "NA",
+            "ProcessName": "NA"
+          }
+        ]
+    }
+    ]
+}

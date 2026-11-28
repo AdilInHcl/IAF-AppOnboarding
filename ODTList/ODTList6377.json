@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "k9s",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Derailed",
+      "AppSource": "Winget",
+      "AppID": "Derailed.k9s",
+      "InstallerType":"zip",
+      "AppFolderName": "k9s"
+    }
+  ]
+}
+      
+    
+  
+

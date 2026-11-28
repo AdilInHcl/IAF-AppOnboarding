@@ -1,0 +1,17 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "PodmanCLI",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Podman",
+      "AppSource": "Winget",
+      "AppID": "Podman.CLI",
+      "AppFolderName": "PodmanCLI" 
+    }
+  ]
+}
+      
+    
+  
+

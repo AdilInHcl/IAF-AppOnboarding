@@ -1,0 +1,12 @@
+{
+    "Apps": [                
+        {
+          "IntuneAppName": "POSIX15",
+          "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+          "AppPublisher": "Canon",
+          "AppSource": "Evergreen",
+          "AppID": "POSIX15",
+          "AppFolderName": "POSIX15"
+        } 
+    ]
+}

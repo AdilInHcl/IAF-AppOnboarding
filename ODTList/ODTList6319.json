@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "EclipseIDEJavaDevelopers",
+      "IntuneAppNamingConvention": "AppNameAppVersion",
+      "AppPublisher": "Eclipse",
+      "AppSource": "Winget",
+      "AppID": "EclipseFoundation.Eclipse.Java",
+      "AppFolderName": "EclipseIDEJavaDevelopers",
+      "InstallerType":"zip"
+    }
+  ]
+}
+      
+    
+  
+

@@ -1,0 +1,19 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "AWSIAMAuthenticator",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "Kubernetes",
+      "AppSource": "Winget",
+      "AppID": "Kubernetes.aws-iam-authenticator",
+      "Commandline": "--architecture x64 --scope machine",
+      "InstallerType": "exe",
+      "AppFolderName": "AWSIAMAuthenticator" 
+    }
+  ]
+}
+      
+    
+  
+

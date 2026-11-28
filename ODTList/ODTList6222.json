@@ -1,0 +1,18 @@
+{
+  "Apps": 
+  [
+    {
+      "IntuneAppName": "KeyStore",
+      "IntuneAppNamingConvention": "PublisherAppNameAppVersion",
+      "AppPublisher": "KaiKramer",
+      "AppSource": "Winget",
+      "AppID": "KaiKramer.KeyStoreExplorer",
+      "InstallerType":"exe",
+      "AppFolderName": "KeyStore"
+    }
+  ]
+}
+      
+    
+  
+
